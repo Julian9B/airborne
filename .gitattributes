@@ -1,0 +1,4 @@
+# Ignore all shader files in language statistics
+*.shader linguist-vendored
+*.cginc linguist-vendored
+*.hlsl linguist-vendored
