@@ -8,33 +8,21 @@ AIRBORNE is a hobby project created as a personal learning journey to master Uni
 
 ## 🖼️ Gallery
 
-<p align="center">
-  <figure style="text-align: center;">
-    <img src=".github/images/game-ui.png" alt="Airship over the sea, with a control panel and a crew assignment menu">
-    <figcaption><i>Img.1. Interface: Temporary game UI and crew management menu.</i></figcaption>
-  </figure>
-</p>
+| ![Airship over the sea, with a control panel and a crew assignment menu](.github/images/game-ui.png) |
+|:--:|
+| *Img.1. Interface: Temporary game UI and crew management menu.* |
 
-<p align="center">
-  <figure style="text-align: center;">
-    <img src=".github/images/mooring-test.png" alt="Airship docked to a mast">
-    <figcaption><i>Img.2. Gameplay: docking to a test mooring mast.</i></figcaption>
-  </figure>
-</p>
+| ![Airship docked to a mast](.github/images/mooring-test.png) |
+|:--:|
+| *Img.2. Gameplay: docking to a test mooring mast.* |
 
-<p align="center">
-  <figure style="text-align: center;">
-    <img src=".github/images/unity-editor-view.png" alt="Unity editor window showing the game view, hierarchy, and assets">
-    <figcaption><i>Img.3. Work in progress: The project opened in Unity editor.</i></figcaption>
-  </figure>
-</p>
+| ![Unity editor window showing the game view, hierarchy, and assets](.github/images/unity-editor-view.png) |
+|:--:|
+| *Img.3. Work in progress: The project opened in Unity editor.* |
 
-<p align="center">
-  <figure style="text-align: center;">
-    <img src=".github/images/blender-editor-view.png" alt="Airship model opened in Blender">
-    <figcaption><i>Img.4. From Blender to Unity: Custom 3D airship modeling.</i></figcaption>
-  </figure>
-</p>
+| ![Airship model opened in Blender](.github/images/blender-editor-view.png) |
+|:--:|
+| *Img.4. From Blender to Unity: Custom 3D airship modeling.* |
 
 ## 🗺️ Project Roadmap
 
@@ -89,6 +77,10 @@ To keep the repository clean, the `Assets/Plugins` folder is ignored by git. Bef
 * [**TENKOKU Dynamic Sky**](https://assetstore.unity.com/packages/tools/particles-effects/tenkoku-dynamic-sky-34435)
 
 Failure to do so will result in missing script references and broken scene environments.
+
+## 🤝 Contributing
+
+Contributions, bug reports, and feature suggestions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and use the issue forms when reporting bugs or suggesting features.
 
 ## 📃 Third-Party Credits & Licenses
 
