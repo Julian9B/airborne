@@ -1,14 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-
-public class VersionDisplay : MonoBehaviour
+namespace Airborne
 {
-    void Start()
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using UnityEngine.UI;
+    using TMPro;
+
+    public class VersionDisplay : MonoBehaviour
     {
-        TMP_Text label = GetComponent<TextMeshProUGUI>();
-        label.text = $"Version {Application.version}";
+        void Start()
+        {
+            TMP_Text label = GetComponent<TextMeshProUGUI>();
+            label.text = $"Version {Application.version}";
+        }
     }
 }

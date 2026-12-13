@@ -1,41 +1,44 @@
-using UnityEngine;
-
-public class UIManager : MonoBehaviour
+namespace Airborne
 {
-    [HideInInspector] public GameObject activePopup;
+    using UnityEngine;
 
-    public void ToggleVisibility(GameObject targetUI)
+    public class UIManager : MonoBehaviour
     {
-        if (targetUI != null)
-        {
-            targetUI.SetActive(!targetUI.activeSelf);
-            TogglePopup(activePopup);
-        }
-    }
+        [HideInInspector] public GameObject activePopup;
 
-    public void TogglePopup(GameObject targetPopup)
-    {
-        if (targetPopup != null)
+        public void ToggleVisibility(GameObject targetUI)
         {
-            if(targetPopup == activePopup)
+            if (targetUI != null)
             {
-                targetPopup.SetActive(false);
-                activePopup = null;
-                return;
+                targetUI.SetActive(!targetUI.activeSelf);
+                TogglePopup(activePopup);
+            }
+        }
+
+        public void TogglePopup(GameObject targetPopup)
+        {
+            if (targetPopup != null)
+            {
+                if(targetPopup == activePopup)
+                {
+                    targetPopup.SetActive(false);
+                    activePopup = null;
+                    return;
+                }
+
+                if(activePopup != null)
+                {
+                    activePopup.SetActive(false);
+                }
+
+                targetPopup.SetActive(true);
+                activePopup = targetPopup;
             }
 
-            if(activePopup != null)
-            {
-                activePopup.SetActive(false);
-            }
-            
-            targetPopup.SetActive(true);
-            activePopup = targetPopup;
         }
-        
-    }
 
-    public void Quit() {
-        Application.Quit();
+        public void Quit() {
+            Application.Quit();
+        }
     }
 }

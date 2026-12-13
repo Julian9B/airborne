@@ -1,8 +1,11 @@
-[System.Serializable]
-public class Unit
+namespace Airborne
 {
-    public UnitEnum unitEnum;
+    [System.Serializable]
+    public class Unit
+    {
+        public UnitEnum unitEnum;
 
-    public string displayName;
-    public float multiplierToBase;
+        public string displayName;
+        public float multiplierToBase;
+    }
 }

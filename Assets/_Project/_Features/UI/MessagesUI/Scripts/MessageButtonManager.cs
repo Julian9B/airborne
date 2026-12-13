@@ -1,17 +1,20 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-public class MessageButtonManager : MonoBehaviour
+namespace Airborne
 {
-    private IEnumerator Start()
-    {
-        yield return new WaitForSecondsRealtime(5);
-        DestroyMessage();
-    }
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
 
-    public void DestroyMessage()
+    public class MessageButtonManager : MonoBehaviour
     {
-        Destroy(gameObject);
+        private IEnumerator Start()
+        {
+            yield return new WaitForSecondsRealtime(5);
+            DestroyMessage();
+        }
+
+        public void DestroyMessage()
+        {
+            Destroy(gameObject);
+        }
     }
 }

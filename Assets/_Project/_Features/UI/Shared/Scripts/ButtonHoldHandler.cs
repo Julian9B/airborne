@@ -1,34 +1,37 @@
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
-
-public class ButtonHoldHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
+namespace Airborne
 {
-    [Header("Hold settings")]
-    [SerializeField] private UnityEvent onHold;
+    using UnityEngine;
+    using UnityEngine.Events;
+    using UnityEngine.EventSystems;
 
-    private bool isHolding;
-
-    void Update()
+    public class ButtonHoldHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
     {
-        if (isHolding)
+        [Header("Hold settings")]
+        [SerializeField] private UnityEvent onHold;
+
+        private bool isHolding;
+
+        void Update()
         {
-            onHold?.Invoke();
+            if (isHolding)
+            {
+                onHold?.Invoke();
+            }
         }
-    }
 
-    public void OnPointerDown(PointerEventData eventData)
-    {
-        isHolding = true;
-    }
+        public void OnPointerDown(PointerEventData eventData)
+        {
+            isHolding = true;
+        }
 
-    public void OnPointerUp(PointerEventData eventData)
-    {
-        isHolding = false;
-    }
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            isHolding = false;
+        }
 
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        isHolding = false;
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            isHolding = false;
+        }
     }
 }

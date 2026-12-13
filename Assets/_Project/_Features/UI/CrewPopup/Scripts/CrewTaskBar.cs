@@ -1,68 +1,71 @@
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-
-public class CrewTaskBar : MonoBehaviour
+namespace Airborne
 {
-    public RawImage background;
-    public TMP_Text label;
-    public Button plusButton;
-    public Button minusButton;
+    using UnityEngine;
+    using UnityEngine.UI;
+    using TMPro;
 
-    private CrewTask task;
-    private bool isUnassigned;
-
-    public void Init(CrewTask taskData, bool unassigned)
+    public class CrewTaskBar : MonoBehaviour
     {
-        task = taskData;
-        isUnassigned = unassigned;
+        public RawImage background;
+        public TMP_Text label;
+        public Button plusButton;
+        public Button minusButton;
 
-        background.color = task.backgroundColor;
+        private CrewTask task;
+        private bool isUnassigned;
 
-        plusButton.gameObject.SetActive(!unassigned);
-        minusButton.gameObject.SetActive(!unassigned);
-
-        plusButton.onClick.AddListener(OnPlus);
-        minusButton.onClick.AddListener(OnMinus);
-
-        Refresh();
-    }
-
-    void Refresh()
-    {
-        if (isUnassigned)
+        public void Init(CrewTask taskData, bool unassigned)
         {
-            int value = CrewManager.instance.UnassignedCrew;
-            label.text = $"{task.displayName}: {value}";
+            task = taskData;
+            isUnassigned = unassigned;
+
+            background.color = task.backgroundColor;
+
+            plusButton.gameObject.SetActive(!unassigned);
+            minusButton.gameObject.SetActive(!unassigned);
+
+            plusButton.onClick.AddListener(OnPlus);
+            minusButton.onClick.AddListener(OnMinus);
+
+            Refresh();
         }
-        else
+
+        void Refresh()
         {
-            label.text = $"{task.displayName}: {task.assigned}";
+            if (isUnassigned)
+            {
+                int value = CrewManager.instance.UnassignedCrew;
+                label.text = $"{task.displayName}: {value}";
+            }
+            else
+            {
+                label.text = $"{task.displayName}: {task.assigned}";
+            }
         }
-    }
 
 
-    void OnPlus()
-    {
-        if (CrewManager.instance.AssignCrew(task.taskId))
+        void OnPlus()
         {
-            RefreshAll();
+            if (CrewManager.instance.AssignCrew(task.taskId))
+            {
+                RefreshAll();
+            }
         }
-    }
 
-    void OnMinus()
-    {
-        if (CrewManager.instance.RemoveCrew(task.taskId))
+        void OnMinus()
         {
-            RefreshAll();
+            if (CrewManager.instance.RemoveCrew(task.taskId))
+            {
+                RefreshAll();
+            }
         }
-    }
 
-    void RefreshAll()
-    {
-        foreach (var bar in FindObjectsByType<CrewTaskBar>(FindObjectsSortMode.None))
+        void RefreshAll()
         {
-            bar.Refresh();
+            foreach (var bar in FindObjectsByType<CrewTaskBar>(FindObjectsSortMode.None))
+            {
+                bar.Refresh();
+            }
         }
     }
 }

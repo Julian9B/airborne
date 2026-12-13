@@ -1,24 +1,27 @@
-using UnityEngine;
-using UnityEngine.UI;
-
-public class LoadingScreenView : MonoBehaviour
+namespace Airborne
 {
-    [SerializeField] private GameObject loadingScreen;
-    [SerializeField] private Image logoFill;
+    using UnityEngine;
+    using UnityEngine.UI;
 
-    public void Show()
+    public class LoadingScreenView : MonoBehaviour
     {
-        loadingScreen.SetActive(true);
-        logoFill.fillAmount = 0f;
-    }
+        [SerializeField] private GameObject loadingScreen;
+        [SerializeField] private Image logoFill;
 
-    public void SetProgress(float progress)
-    {
-        logoFill.fillAmount = Mathf.Clamp01(progress);
-    }
+        public void Show()
+        {
+            loadingScreen.SetActive(true);
+            logoFill.fillAmount = 0f;
+        }
 
-    public void Hide()
-    {
-        loadingScreen.SetActive(false);
+        public void SetProgress(float progress)
+        {
+            logoFill.fillAmount = Mathf.Clamp01(progress);
+        }
+
+        public void Hide()
+        {
+            loadingScreen.SetActive(false);
+        }
     }
 }

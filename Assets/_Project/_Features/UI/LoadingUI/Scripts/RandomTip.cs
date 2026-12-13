@@ -1,18 +1,21 @@
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-
-[RequireComponent(typeof(TextMeshProUGUI))]
-public class RandomTip : MonoBehaviour
+namespace Airborne
 {
-    public Tips database;
+    using UnityEngine;
+    using UnityEngine.UI;
+    using TMPro;
 
-    void Start()
+    [RequireComponent(typeof(TextMeshProUGUI))]
+    public class RandomTip : MonoBehaviour
     {
-        var text = GetComponent<TextMeshProUGUI>();
+        public Tips database;
 
-        int randomIndex  = Random.Range(0, database.tips.Length);
+        void Start()
+        {
+            var text = GetComponent<TextMeshProUGUI>();
 
-        text.text = database.tips[randomIndex].content;
+            int randomIndex  = Random.Range(0, database.tips.Length);
+
+            text.text = database.tips[randomIndex].content;
+        }
     }
 }

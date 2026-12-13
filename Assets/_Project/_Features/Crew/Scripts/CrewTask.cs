@@ -1,12 +1,15 @@
-using UnityEngine;
-
-[System.Serializable]
-public class CrewTask
+namespace Airborne
 {
-    public string taskId;
-    public string displayName;
-    public Color backgroundColor;
+    using UnityEngine;
 
-    [HideInInspector]
-    public int assigned;
+    [System.Serializable]
+    public class CrewTask
+    {
+        public string taskId;
+        public string displayName;
+        public Color backgroundColor;
+
+        [HideInInspector]
+        public int assigned;
+    }
 }

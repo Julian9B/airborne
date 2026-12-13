@@ -1,27 +1,30 @@
-using UnityEngine;
-
-public class WaterPhysics : MonoBehaviour
+namespace Airborne
 {
-    public float waterLevel = 0f;
-    public float maxBuoyancyForce = 1.5f;
+    using UnityEngine;
 
-    private void OnTriggerStay(Collider other)
+    public class WaterPhysics : MonoBehaviour
     {
-        Rigidbody rb = other.attachedRigidbody;
-        if (!rb) return;
+        public float waterLevel = 0f;
+        public float maxBuoyancyForce = 1.5f;
 
-        Collider col = other;
-        float objectTop = col.bounds.max.y;
-        float objectBottom = col.bounds.min.y;
+        private void OnTriggerStay(Collider other)
+        {
+            Rigidbody rb = other.attachedRigidbody;
+            if (!rb) return;
 
-        float submersion =
-            Mathf.Clamp01((waterLevel - objectBottom) / (objectTop - objectBottom));
+            Collider col = other;
+            float objectTop = col.bounds.max.y;
+            float objectBottom = col.bounds.min.y;
 
-        if (submersion <= 0f)
-            return;
+            float submersion =
+                Mathf.Clamp01((waterLevel - objectBottom) / (objectTop - objectBottom));
 
-        Vector3 buoyancy = Vector3.up * maxBuoyancyForce * submersion;
+            if (submersion <= 0f)
+                return;
 
-        rb.AddForce(buoyancy, ForceMode.Force);
+            Vector3 buoyancy = Vector3.up * maxBuoyancyForce * submersion;
+
+            rb.AddForce(buoyancy, ForceMode.Force);
+        }
     }
 }

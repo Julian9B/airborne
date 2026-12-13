@@ -1,102 +1,105 @@
-using System.Collections;
-using UnityEngine;
-using UnityEngine.SceneManagement;
-
-public class SceneLoader : MonoBehaviour
+namespace Airborne
 {
-    [SerializeField] private string initialScene = "MainGame";
-    [SerializeField] private LoadingScreenView loadingScreenView;
+    using System.Collections;
+    using UnityEngine;
+    using UnityEngine.SceneManagement;
 
-    public static SceneLoader Instance { get; private set; }
-
-    private bool isLoading;
-
-    private void Awake()
+    public class SceneLoader : MonoBehaviour
     {
-        if (Instance != null && Instance != this)
+        [SerializeField] private string initialScene = "MainGame";
+        [SerializeField] private LoadingScreenView loadingScreenView;
+
+        public static SceneLoader Instance { get; private set; }
+
+        private bool isLoading;
+
+        private void Awake()
         {
-            Destroy(gameObject);
-            return;
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
         }
 
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-    }
-
-    private void OnDestroy()
-    {
-        if (Instance == this)
+        private void OnDestroy()
         {
-            Instance = null;
-        }
-    }
-
-    private void Start()
-    {
-        LoadScene(initialScene);
-    }
-
-    public void LoadScene(string sceneName)
-    {
-        if (isLoading)
-        {
-            Debug.LogWarning("A scene is already loading.");
-            return;
+            if (Instance == this)
+            {
+                Instance = null;
+            }
         }
 
-        if (string.IsNullOrWhiteSpace(sceneName))
+        private void Start()
         {
-            Debug.LogError("Cannot load a scene with an empty name.");
-            return;
+            LoadScene(initialScene);
         }
 
-        if (!Application.CanStreamedLevelBeLoaded(sceneName))
+        public void LoadScene(string sceneName)
         {
-            Debug.LogError($"Scene '{sceneName}' is not enabled in Build Settings.");
-            return;
+            if (isLoading)
+            {
+                Debug.LogWarning("A scene is already loading.");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(sceneName))
+            {
+                Debug.LogError("Cannot load a scene with an empty name.");
+                return;
+            }
+
+            if (!Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                Debug.LogError($"Scene '{sceneName}' is not enabled in Build Settings.");
+                return;
+            }
+
+            isLoading = true;
+            StartCoroutine(LoadSceneRoutine(sceneName));
         }
 
-        isLoading = true;
-        StartCoroutine(LoadSceneRoutine(sceneName));
-    }
-
-    private IEnumerator LoadSceneRoutine(string sceneName)
-    {
-        if (loadingScreenView == null)
+        private IEnumerator LoadSceneRoutine(string sceneName)
         {
-            Debug.LogError("SceneLoader requires a LoadingScreenView reference.");
-            isLoading = false;
-            yield break;
-        }
+            if (loadingScreenView == null)
+            {
+                Debug.LogError("SceneLoader requires a LoadingScreenView reference.");
+                isLoading = false;
+                yield break;
+            }
 
-        loadingScreenView.Show();
+            loadingScreenView.Show();
 
-        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
-        if (operation == null)
-        {
-            Debug.LogError($"Scene '{sceneName}' could not be loaded. Check that it is enabled in Build Settings.");
+            AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+            if (operation == null)
+            {
+                Debug.LogError($"Scene '{sceneName}' could not be loaded. Check that it is enabled in Build Settings.");
+                loadingScreenView.Hide();
+                isLoading = false;
+                yield break;
+            }
+
+            operation.allowSceneActivation = false;
+
+            while (operation.progress < 0.9f)
+            {
+                loadingScreenView.SetProgress(operation.progress / 0.9f);
+                yield return null;
+            }
+
+            loadingScreenView.SetProgress(1f);
+            operation.allowSceneActivation = true;
+
+            while (!operation.isDone)
+            {
+                yield return null;
+            }
+
             loadingScreenView.Hide();
             isLoading = false;
-            yield break;
         }
-
-        operation.allowSceneActivation = false;
-
-        while (operation.progress < 0.9f)
-        {
-            loadingScreenView.SetProgress(operation.progress / 0.9f);
-            yield return null;
-        }
-
-        loadingScreenView.SetProgress(1f);
-        operation.allowSceneActivation = true;
-
-        while (!operation.isDone)
-        {
-            yield return null;
-        }
-
-        loadingScreenView.Hide();
-        isLoading = false;
     }
 }

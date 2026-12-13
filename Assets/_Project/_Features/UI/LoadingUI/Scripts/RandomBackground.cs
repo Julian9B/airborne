@@ -1,26 +1,29 @@
-using UnityEngine;
-using UnityEngine.UI;
-
-[RequireComponent(typeof(AspectRatioFitter), typeof(Image))]
-public class RandomBackground : MonoBehaviour
+namespace Airborne
 {
-    public Backgrounds database;
+    using UnityEngine;
+    using UnityEngine.UI;
 
-    void Start()
+    [RequireComponent(typeof(AspectRatioFitter), typeof(Image))]
+    public class RandomBackground : MonoBehaviour
     {
-        var image = GetComponent<Image>();
-        var fitter = GetComponent<AspectRatioFitter>();
+        public Backgrounds database;
 
-        int randomIndex  = Random.Range(0, database.backgrounds.Length);
-
-        image.sprite = database.backgrounds[randomIndex].image;
-
-        if (image.sprite != null)
+        void Start()
         {
-            float ratio = (float)image.sprite.rect.width / image.sprite.rect.height;
-            fitter.aspectRatio = ratio;
-        }
+            var image = GetComponent<Image>();
+            var fitter = GetComponent<AspectRatioFitter>();
 
-        fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            int randomIndex  = Random.Range(0, database.backgrounds.Length);
+
+            image.sprite = database.backgrounds[randomIndex].image;
+
+            if (image.sprite != null)
+            {
+                float ratio = (float)image.sprite.rect.width / image.sprite.rect.height;
+                fitter.aspectRatio = ratio;
+            }
+
+            fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+        }
     }
 }

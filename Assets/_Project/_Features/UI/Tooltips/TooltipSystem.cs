@@ -1,31 +1,34 @@
-using UnityEngine;
-
-public class TooltipSystem : MonoBehaviour
+namespace Airborne
 {
-    public static TooltipSystem instance;
+    using UnityEngine;
 
-    [SerializeField] private Tooltip tooltip;
-
-    private void Awake()
+    public class TooltipSystem : MonoBehaviour
     {
-        if (instance != null && instance != this)
+        public static TooltipSystem instance;
+
+        [SerializeField] private Tooltip tooltip;
+
+        private void Awake()
         {
-            Destroy(gameObject);
-            return;
+            if (instance != null && instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            instance = this;
         }
 
-        instance = this;
-    }
+        public static void Show(string header, string content)
+        {
+            instance.tooltip.gameObject.SetActive(true);
+            instance.tooltip.SetText(header, content);
+            instance.tooltip.SetPosition();
+        }
 
-    public static void Show(string header, string content)
-    {
-        instance.tooltip.gameObject.SetActive(true);
-        instance.tooltip.SetText(header, content);
-        instance.tooltip.SetPosition();
-    }
-
-    public static void Hide()
-    {
-        instance.tooltip.gameObject.SetActive(false);
+        public static void Hide()
+        {
+            instance.tooltip.gameObject.SetActive(false);
+        }
     }
 }

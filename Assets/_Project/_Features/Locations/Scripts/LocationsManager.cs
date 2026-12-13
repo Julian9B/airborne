@@ -1,60 +1,63 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-
-public class LocationsManager : MonoBehaviour
+namespace Airborne
 {
-    [SerializeField] private Locations locationDatabase;
-    [SerializeField] private TextMeshProUGUI nameLabel;
-    [SerializeField] private Button selectButton;
-    [SerializeField] private CameraController cameraTarget;
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using UnityEngine.UI;
+    using TMPro;
 
-    private int currentIndex;
-
-    void OnEnable()
+    public class LocationsManager : MonoBehaviour
     {
-        LoadLocation(0);
-    }
+        [SerializeField] private Locations locationDatabase;
+        [SerializeField] private TextMeshProUGUI nameLabel;
+        [SerializeField] private Button selectButton;
+        [SerializeField] private CameraController cameraTarget;
 
-    public void PreviousLocation()
-    {
-        if(currentIndex > 0)
-        {
-            LoadLocation(currentIndex - 1);
-        }
-        else
-        {
-            LoadLocation(locationDatabase.locations.Length - 1);
-        }
-    }
+        private int currentIndex;
 
-    public void NextLocation()
-    {
-        if(currentIndex < locationDatabase.locations.Length - 1)
-        {
-            LoadLocation(currentIndex + 1);
-        }
-        else
+        void OnEnable()
         {
             LoadLocation(0);
         }
-    }
 
-    private void LoadLocation (int index)
-    {
-        Location location = locationDatabase.locations[index];
-        currentIndex = index;
-        
-        cameraTarget.SetPosition(location.startingPoint);
+        public void PreviousLocation()
+        {
+            if(currentIndex > 0)
+            {
+                LoadLocation(currentIndex - 1);
+            }
+            else
+            {
+                LoadLocation(locationDatabase.locations.Length - 1);
+            }
+        }
 
-        nameLabel.text = $"{location.locationName}, {location.origin.originName}";
-        selectButton.onClick.AddListener(() => SelectStartingLocation(location));
-    }
+        public void NextLocation()
+        {
+            if(currentIndex < locationDatabase.locations.Length - 1)
+            {
+                LoadLocation(currentIndex + 1);
+            }
+            else
+            {
+                LoadLocation(0);
+            }
+        }
 
-    private void SelectStartingLocation(Location location)
-    {
-        GameManager.instance.startingLocation = location;
+        private void LoadLocation (int index)
+        {
+            Location location = locationDatabase.locations[index];
+            currentIndex = index;
+
+            cameraTarget.SetPosition(location.startingPoint);
+
+            nameLabel.text = $"{location.locationName}, {location.origin.originName}";
+            selectButton.onClick.AddListener(() => SelectStartingLocation(location));
+        }
+
+        private void SelectStartingLocation(Location location)
+        {
+            GameManager.instance.startingLocation = location;
+        }
     }
 }

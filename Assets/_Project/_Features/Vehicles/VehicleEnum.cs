@@ -1,5 +1,8 @@
-public enum Vehicle
+namespace Airborne
 {
-    Airship,
-    Aircraft,
+    public enum Vehicle
+    {
+        Airship,
+        Aircraft,
+    }
 }

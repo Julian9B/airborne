@@ -1,34 +1,37 @@
-using UnityEngine;
-using UnityEngine.EventSystems;
-using System.Collections;
-
-public class TooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+namespace Airborne
 {
-    [SerializeField] private string header;
-    [Multiline]
-    [SerializeField] private string content;
+    using UnityEngine;
+    using UnityEngine.EventSystems;
+    using System.Collections;
 
-    private Coroutine showRoutine;
-
-    public void OnPointerEnter(PointerEventData eventData)
+    public class TooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        showRoutine = StartCoroutine(ShowDelayed());
-    }
+        [SerializeField] private string header;
+        [Multiline]
+        [SerializeField] private string content;
 
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        if (showRoutine != null)
+        private Coroutine showRoutine;
+
+        public void OnPointerEnter(PointerEventData eventData)
         {
-            StopCoroutine(showRoutine);
-            showRoutine = null;
+            showRoutine = StartCoroutine(ShowDelayed());
         }
 
-        TooltipSystem.Hide();
-    }
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            if (showRoutine != null)
+            {
+                StopCoroutine(showRoutine);
+                showRoutine = null;
+            }
 
-    private IEnumerator ShowDelayed()
-    {
-        yield return new WaitForSeconds(0.5f);
-        TooltipSystem.Show(header, content);
+            TooltipSystem.Hide();
+        }
+
+        private IEnumerator ShowDelayed()
+        {
+            yield return new WaitForSeconds(0.5f);
+            TooltipSystem.Show(header, content);
+        }
     }
 }

@@ -1,26 +1,29 @@
-using UnityEngine;
-
-public static class UnitConverter
+namespace Airborne
 {
-    public static UnitSystem CurrentSystem;
+    using UnityEngine;
 
-    public static float ToDisplay(UnitEnum unitEnum, float baseValue)
+    public static class UnitConverter
     {
-        var unit = CurrentSystem.units.Find(u => u.unitEnum == unitEnum);
+        public static UnitSystem CurrentSystem;
 
-        if (unit == null)
+        public static float ToDisplay(UnitEnum unitEnum, float baseValue)
         {
-            Debug.LogError($"Missing unit for {unitEnum}");
-            return baseValue;
+            var unit = CurrentSystem.units.Find(u => u.unitEnum == unitEnum);
+
+            if (unit == null)
+            {
+                Debug.LogError($"Missing unit for {unitEnum}");
+                return baseValue;
+            }
+
+            return (baseValue) / unit.multiplierToBase;
         }
 
-        return (baseValue) / unit.multiplierToBase;
-    }
+        public static string UnitName(UnitEnum unitEnum)
+        {
+            var unit = CurrentSystem.units.Find(u => u.unitEnum == unitEnum);
 
-    public static string UnitName(UnitEnum unitEnum)
-    {
-        var unit = CurrentSystem.units.Find(u => u.unitEnum == unitEnum);
-
-        return unit?.displayName ?? "?";
+            return unit?.displayName ?? "?";
+        }
     }
 }

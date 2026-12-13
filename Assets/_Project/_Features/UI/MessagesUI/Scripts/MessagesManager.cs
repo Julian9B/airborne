@@ -1,45 +1,48 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-
-public class MessagesManager : MonoBehaviour
+namespace Airborne
 {
-    public static MessagesManager instance;
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using UnityEngine.UI;
+    using TMPro;
 
-    [SerializeField] Transform messageParent;
-    [SerializeField] GameObject messagePrefab;
-    [SerializeField] GameObject secondaryMessagePrefab;
-
-    private void Awake()
+    public class MessagesManager : MonoBehaviour
     {
-        if (instance != null && instance != this)
+        public static MessagesManager instance;
+
+        [SerializeField] Transform messageParent;
+        [SerializeField] GameObject messagePrefab;
+        [SerializeField] GameObject secondaryMessagePrefab;
+
+        private void Awake()
         {
-            Destroy(gameObject);
-            return;
+            if (instance != null && instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            instance = this;
         }
 
-        instance = this;
-    }
+        public void CreateMessage (string message)
+        {
+            GameObject newMessage = Instantiate(messagePrefab, messageParent);
 
-    public void CreateMessage (string message)
-    {
-        GameObject newMessage = Instantiate(messagePrefab, messageParent);
+            Button messageButton = newMessage.GetComponent<Button>();
+            TMP_Text label = messageButton.transform.Find("MessageLabel").GetComponent<TextMeshProUGUI>();
+            label.text = message;
+        }
 
-        Button messageButton = newMessage.GetComponent<Button>();
-        TMP_Text label = messageButton.transform.Find("MessageLabel").GetComponent<TextMeshProUGUI>();
-        label.text = message;
-    }
+        public void CreateMessage(string message, string secondaryMessage)
+        {
+            GameObject newMessage = Instantiate(secondaryMessagePrefab, messageParent);
 
-    public void CreateMessage(string message, string secondaryMessage)
-    {
-        GameObject newMessage = Instantiate(secondaryMessagePrefab, messageParent);
-
-        Button messageButton = newMessage.GetComponent<Button>();
-        TMP_Text label = messageButton.transform.Find("MessageLabel").GetComponent<TextMeshProUGUI>();
-        label.text = message;
-        TMP_Text secondaryLabel = messageButton.transform.Find("SecondaryMessageLabel").GetComponent<TextMeshProUGUI>();
-        secondaryLabel.text = secondaryMessage;
+            Button messageButton = newMessage.GetComponent<Button>();
+            TMP_Text label = messageButton.transform.Find("MessageLabel").GetComponent<TextMeshProUGUI>();
+            label.text = message;
+            TMP_Text secondaryLabel = messageButton.transform.Find("SecondaryMessageLabel").GetComponent<TextMeshProUGUI>();
+            secondaryLabel.text = secondaryMessage;
+        }
     }
 }

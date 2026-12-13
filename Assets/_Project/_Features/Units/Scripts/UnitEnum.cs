@@ -1,8 +1,11 @@
-public enum UnitEnum
+namespace Airborne
 {
-    Length,
-    Distance,
-    Speed,
-    Volume,
-    Mass,
+    public enum UnitEnum
+    {
+        Length,
+        Distance,
+        Speed,
+        Volume,
+        Mass,
+    }
 }

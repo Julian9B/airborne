@@ -1,7 +1,10 @@
-using UnityEngine;
-
-[CreateAssetMenu(fileName = "CrashMessages", menuName = "Crash Message Database")]
-public class CrashMessages : ScriptableObject
+namespace Airborne
 {
-    public CrashMessage[] crashMessages;
+    using UnityEngine;
+
+    [CreateAssetMenu(fileName = "CrashMessages", menuName = "Crash Message Database")]
+    public class CrashMessages : ScriptableObject
+    {
+        public CrashMessage[] crashMessages;
+    }
 }

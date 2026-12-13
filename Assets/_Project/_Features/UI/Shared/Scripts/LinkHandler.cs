@@ -1,30 +1,33 @@
-using UnityEngine;
-using UnityEngine.EventSystems;
-using TMPro;
-
-[RequireComponent(typeof(TMP_Text))]
-public class LinkHandler : MonoBehaviour, IPointerClickHandler
+namespace Airborne
 {
-    private TMP_Text textComponent;
+    using UnityEngine;
+    using UnityEngine.EventSystems;
+    using TMPro;
 
-    private void Awake()
+    [RequireComponent(typeof(TMP_Text))]
+    public class LinkHandler : MonoBehaviour, IPointerClickHandler
     {
-        textComponent = GetComponent<TMP_Text>();
-    }
+        private TMP_Text textComponent;
 
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        int linkIndex = TMP_TextUtilities.FindIntersectingLink(textComponent, eventData.position, eventData.pressEventCamera);
-
-        if (linkIndex != -1)
+        private void Awake()
         {
-            TMP_LinkInfo linkInfo = textComponent.textInfo.linkInfo[linkIndex];
+            textComponent = GetComponent<TMP_Text>();
+        }
 
-            string url = linkInfo.GetLinkID();
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            int linkIndex = TMP_TextUtilities.FindIntersectingLink(textComponent, eventData.position, eventData.pressEventCamera);
 
-            if (!string.IsNullOrEmpty(url))
+            if (linkIndex != -1)
             {
-                Application.OpenURL(url);
+                TMP_LinkInfo linkInfo = textComponent.textInfo.linkInfo[linkIndex];
+
+                string url = linkInfo.GetLinkID();
+
+                if (!string.IsNullOrEmpty(url))
+                {
+                    Application.OpenURL(url);
+                }
             }
         }
     }

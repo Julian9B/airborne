@@ -1,7 +1,10 @@
-using UnityEngine;
-
-[CreateAssetMenu(fileName = "Locations", menuName = "Location Database")]
-public class Locations : ScriptableObject
+namespace Airborne
 {
-    public Location[] locations;
+    using UnityEngine;
+
+    [CreateAssetMenu(fileName = "Locations", menuName = "Location Database")]
+    public class Locations : ScriptableObject
+    {
+        public Location[] locations;
+    }
 }

@@ -1,7 +1,10 @@
-using UnityEngine;
-
-[CreateAssetMenu(fileName = "NewBackground", menuName = "Background")]
-public class Background : ScriptableObject
+namespace Airborne
 {
-    public Sprite image;
+    using UnityEngine;
+
+    [CreateAssetMenu(fileName = "NewBackground", menuName = "Background")]
+    public class Background : ScriptableObject
+    {
+        public Sprite image;
+    }
 }

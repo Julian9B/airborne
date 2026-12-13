@@ -1,17 +1,20 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-public class MenuManager : MonoBehaviour
+namespace Airborne
 {
-    [SerializeField] private CameraController cameraTarget;
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
 
-    [SerializeField] private Vector3 displayPosition;
-
-    void OnEnable()
+    public class MenuManager : MonoBehaviour
     {
-        cameraTarget.SetPosition(displayPosition);
-        GameManager.instance.LoadAirshipPosition();
-        GameManager.instance.GetAirship();
+        [SerializeField] private CameraController cameraTarget;
+
+        [SerializeField] private Vector3 displayPosition;
+
+        void OnEnable()
+        {
+            cameraTarget.SetPosition(displayPosition);
+            GameManager.instance.LoadAirshipPosition();
+            GameManager.instance.GetAirship();
+        }
     }
 }

@@ -1,18 +1,21 @@
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-
-[RequireComponent(typeof(TextMeshProUGUI))]
-public class RandomCrashMessage : MonoBehaviour
+namespace Airborne
 {
-    public CrashMessages database;
+    using UnityEngine;
+    using UnityEngine.UI;
+    using TMPro;
 
-    void OnEnable()
+    [RequireComponent(typeof(TextMeshProUGUI))]
+    public class RandomCrashMessage : MonoBehaviour
     {
-        var text = GetComponent<TextMeshProUGUI>();
+        public CrashMessages database;
 
-        int randomIndex = Random.Range(0, database.crashMessages.Length);
+        void OnEnable()
+        {
+            var text = GetComponent<TextMeshProUGUI>();
 
-        text.text = database.crashMessages[randomIndex].content;
+            int randomIndex = Random.Range(0, database.crashMessages.Length);
+
+            text.text = database.crashMessages[randomIndex].content;
+        }
     }
 }

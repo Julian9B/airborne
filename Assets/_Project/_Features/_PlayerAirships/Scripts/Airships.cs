@@ -1,7 +1,10 @@
-using UnityEngine;
-
-[CreateAssetMenu(fileName = "Airships", menuName = "Airship Database")]
-public class Airships : ScriptableObject
+namespace Airborne
 {
-    public Airship[] airships;
+    using UnityEngine;
+
+    [CreateAssetMenu(fileName = "Airships", menuName = "Airship Database")]
+    public class Airships : ScriptableObject
+    {
+        public Airship[] airships;
+    }
 }

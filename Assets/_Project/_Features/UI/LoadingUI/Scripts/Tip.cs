@@ -1,7 +1,10 @@
-using UnityEngine;
-
-[CreateAssetMenu(fileName = "NewTip", menuName = "Tip")]
-public class Tip : ScriptableObject
+namespace Airborne
 {
-    public string content;
+    using UnityEngine;
+
+    [CreateAssetMenu(fileName = "NewTip", menuName = "Tip")]
+    public class Tip : ScriptableObject
+    {
+        public string content;
+    }
 }

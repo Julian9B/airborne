@@ -1,42 +1,45 @@
-using UnityEngine;
-using TMPro;
-
-public class CrewTasksManager : MonoBehaviour
+namespace Airborne
 {
-    [SerializeField] private TextMeshProUGUI allCrewLabel;
-    [SerializeField] private CrewTaskBar barPrefab;
-    [SerializeField] private Transform container;
-    [SerializeField] private Color unassignedColor;
+    using UnityEngine;
+    using TMPro;
 
-    void OnEnable()
+    public class CrewTasksManager : MonoBehaviour
     {
-        BuildUI();
-    }
+        [SerializeField] private TextMeshProUGUI allCrewLabel;
+        [SerializeField] private CrewTaskBar barPrefab;
+        [SerializeField] private Transform container;
+        [SerializeField] private Color unassignedColor;
 
-    void BuildUI()
-    {
-        allCrewLabel.text = $"All crew memebers: {CrewManager.instance.TotalCrew}";
-
-        foreach (Transform bar in container)
+        void OnEnable()
         {
-            Destroy(bar.gameObject);
+            BuildUI();
         }
 
-        var unassignedTask = new CrewTask
+        void BuildUI()
         {
-            taskId = "unassigned",
-            displayName = "Unassigned",
-            backgroundColor = unassignedColor,
-            assigned = CrewManager.instance.UnassignedCrew,
-        };
+            allCrewLabel.text = $"All crew memebers: {CrewManager.instance.TotalCrew}";
 
-        var unassignedBar = Instantiate(barPrefab, container);
-        unassignedBar.Init(unassignedTask, true);
+            foreach (Transform bar in container)
+            {
+                Destroy(bar.gameObject);
+            }
 
-        foreach (var task in CrewManager.instance.tasks)
-        {
-            var bar = Instantiate(barPrefab, container);
-            bar.Init(task, false);
+            var unassignedTask = new CrewTask
+            {
+                taskId = "unassigned",
+                displayName = "Unassigned",
+                backgroundColor = unassignedColor,
+                assigned = CrewManager.instance.UnassignedCrew,
+            };
+
+            var unassignedBar = Instantiate(barPrefab, container);
+            unassignedBar.Init(unassignedTask, true);
+
+            foreach (var task in CrewManager.instance.tasks)
+            {
+                var bar = Instantiate(barPrefab, container);
+                bar.Init(task, false);
+            }
         }
     }
 }

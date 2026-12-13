@@ -1,23 +1,26 @@
-using UnityEngine;
-using TMPro;
-
-[RequireComponent(typeof(TMP_Text))]
-public class TextDisplay : MonoBehaviour
+namespace Airborne
 {
-    [Header("Source File")]
-    [SerializeField] private TextAsset sourceFile;
+    using UnityEngine;
+    using TMPro;
 
-    private TMP_Text textComponent;
-
-    private void OnEnable()
+    [RequireComponent(typeof(TMP_Text))]
+    public class TextDisplay : MonoBehaviour
     {
-        textComponent = GetComponent<TMP_Text>();
-        DisplayCredits();
-    }
+        [Header("Source File")]
+        [SerializeField] private TextAsset sourceFile;
 
-    private void DisplayCredits()
-    {
-        if (textComponent != null && sourceFile != null)
-            textComponent.text = sourceFile.text;
+        private TMP_Text textComponent;
+
+        private void OnEnable()
+        {
+            textComponent = GetComponent<TMP_Text>();
+            DisplayCredits();
+        }
+
+        private void DisplayCredits()
+        {
+            if (textComponent != null && sourceFile != null)
+                textComponent.text = sourceFile.text;
+        }
     }
 }
