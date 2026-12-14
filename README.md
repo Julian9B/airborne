@@ -52,6 +52,7 @@ This roadmap outlines the development milestones for AIRBORNE. Since the project
 * 🟨 Dynamic weather impact on airship handling
 * 🟨 Prototype open-world test map
 * ⬜ Real-world locations and structures
+* ⬜ NPC airships as a part of the environment
 
 ### Systems & Features
 * 🟩 Crew management
