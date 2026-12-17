@@ -8,7 +8,6 @@ namespace Airborne
     {
         [SerializeField] private PlayerInput input;
         [SerializeField] private GameObject playerAirship;
-        [SerializeField] private UIManager ui;
 
         [Header("Cameras")]
         [SerializeField] private CinemachineVirtualCamera airshipCamera;
@@ -92,7 +91,7 @@ namespace Airborne
                 return;
             }
 
-            if (ui.activePopup == null)
+            if (!CameraInputState.IsZoomBlocked)
                 thirdPersonFollow.CameraDistance -= scrollDelta * zoomSpeed;
 
             thirdPersonFollow.CameraDistance =
@@ -149,13 +148,13 @@ namespace Airborne
             pitch = 0f;
             transform.eulerAngles = Vector3.zero;
 
-            MessagesManager.instance.CreateMessage("Free Camera ON.");
+            MessageRequests.RequestMessage("Free Camera ON.");
         }
 
         public void ExitFreeCam()
         {
             SwapCameras();
-            MessagesManager.instance.CreateMessage("Free Camera OFF.");
+            MessageRequests.RequestMessage("Free Camera OFF.");
         }
 
         private void SwapCameras()

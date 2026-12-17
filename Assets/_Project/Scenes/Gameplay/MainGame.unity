@@ -1981,6 +1981,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6512625b04c5f934fa5f57dec5514dd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gameUi: {fileID: 531210892}
+  crashScreen: {fileID: 1240580815}
+  pauseUi: {fileID: 226932882}
   activePopup: {fileID: 0}
 --- !u!1001 &159806852
 PrefabInstance:
@@ -2929,10 +2932,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   airship: {fileID: 0}
   startingLocation: {fileID: 0}
-  ui: {fileID: 153152965}
-  gameUi: {fileID: 531210892}
-  crashScreen: {fileID: 1240580815}
-  pauseUi: {fileID: 226932882}
   PlayerAirship: {fileID: 2084895254}
   cameraTarget: {fileID: 1590727190}
   airshipDatabase: {fileID: 11400000, guid: 7a0c220f77ec431459c6464969a435f9, type: 2}
@@ -9229,7 +9228,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1348659817}
-        m_TargetAssemblyTypeName: LocationsManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.LocationsManager, Airborne.UI
         m_MethodName: NextLocation
         m_Mode: 1
         m_Arguments:
@@ -20002,7 +20001,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   input: {fileID: 1035648166}
   playerAirship: {fileID: 2084895251}
-  ui: {fileID: 153152965}
   airshipCamera: {fileID: 1637098499}
   freeCamera: {fileID: 1335525298}
   rotationSpeed: 0.25
@@ -23638,7 +23636,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameplayManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.GameManager, Airborne.Features
         m_MethodName: LoadAirshipPosition
         m_Mode: 1
         m_Arguments:
@@ -23650,7 +23648,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameplayManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.GameManager, Airborne.Features
         m_MethodName: StartFlight
         m_Mode: 1
         m_Arguments:
@@ -23658,7 +23656,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1935797673
@@ -25845,7 +25843,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameplayManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.GameManager, Airborne.Features
         m_MethodName: StopFlight
         m_Mode: 1
         m_Arguments:
@@ -25853,7 +25851,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &3043865210131274961
@@ -26377,7 +26375,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1348659817}
-        m_TargetAssemblyTypeName: LocationsManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.LocationsManager, Airborne.UI
         m_MethodName: PreviousLocation
         m_Mode: 1
         m_Arguments:

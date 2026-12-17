@@ -88,7 +88,7 @@ namespace Airborne
                 {
                     SetTargetThrottle(0);
                     Fuel = 0;
-                    MessagesManager.instance.CreateMessage("You are out of fuel.");
+                    MessageRequests.RequestMessage("You are out of fuel.");
                 }
 
                 // throttling
@@ -242,12 +242,12 @@ namespace Airborne
                 }
                 else
                 {
-                    MessagesManager.instance.CreateMessage("You can't set the throttle while out of fuel.");
+                    MessageRequests.RequestMessage("You can't set the throttle while out of fuel.");
                 }
 
                 if (CrewManager.instance.GetAssigned("engines") == 0)
                 {
-                    MessagesManager.instance.CreateMessage("No crew assigned to engines.");
+                    MessageRequests.RequestMessage("No crew assigned to engines.");
                 }
             }
         }
@@ -256,16 +256,16 @@ namespace Airborne
         {
             if (Health >= 1)
             {
-                MessagesManager.instance.CreateMessage("No need for repairs.");
+                MessageRequests.RequestMessage("No need for repairs.");
                 return;
             }
 
-            MessagesManager.instance.CreateMessage("Repairs are underway.");
+            MessageRequests.RequestMessage("Repairs are underway.");
             repairing = true;
 
             if (CrewManager.instance.GetAssigned("repairs") == 0)
             {
-                MessagesManager.instance.CreateMessage("No crew assigned to repairs.");
+                MessageRequests.RequestMessage("No crew assigned to repairs.");
             }
         }
 
@@ -323,20 +323,20 @@ namespace Airborne
                 message = "Releasing the mooring cable.";
             }
 
-            MessagesManager.instance.CreateMessage(message);
+            MessageRequests.RequestMessage(message);
 
             CableOut = !CableOut;
 
             if (CrewManager.instance.GetAssigned("mooring") == 0)
             {
-                MessagesManager.instance.CreateMessage("No crew assigned to the mooring.");
+                MessageRequests.RequestMessage("No crew assigned to the mooring.");
             }
         }
 
         public void Capture()
         {
             Captured = true;
-            MessagesManager.instance.CreateMessage("Mooring cable captured.", "Hold P to pull to the mast or press C to uncapture.");
+            MessageRequests.RequestMessage("Mooring cable captured.", "Hold P to pull to the mast or press C to uncapture.");
         }
 
         public void PullMooringCable()
@@ -352,20 +352,20 @@ namespace Airborne
             Docked = true;
             Refill();
 
-            MessagesManager.instance.CreateMessage("Docked to the mast.", "Press C to undock.");
+            MessageRequests.RequestMessage("Docked to the mast.", "Press C to undock.");
         }
 
         public void Undock()
         {
             Docked = false;
             Captured = false;
-            MessagesManager.instance.CreateMessage("Undocked.");
+            MessageRequests.RequestMessage("Undocked.");
         }
 
         public void Uncapture()
         {
             Captured = false;
-            MessagesManager.instance.CreateMessage("Uncaptured.");
+            MessageRequests.RequestMessage("Uncaptured.");
         }
 
         public void ToggleNavLights()

@@ -1,5 +1,6 @@
 namespace Airborne
 {
+    using System;
     using System.Collections;
     using UnityEngine;
     using UnityEngine.SceneManagement;
@@ -7,11 +8,15 @@ namespace Airborne
     public class SceneLoader : MonoBehaviour
     {
         [SerializeField] private string initialScene = "MainGame";
-        [SerializeField] private LoadingScreenView loadingScreenView;
+
+        public static event Action SceneLoadingStarted;
+        public static event Action<float> SceneLoadingProgressChanged;
+        public static event Action SceneLoadingCompleted;
 
         public static SceneLoader Instance { get; private set; }
 
-        private bool isLoading;
+        public bool IsLoading { get; private set; }
+        public float LoadingProgress { get; private set; }
 
         private void Awake()
         {
@@ -40,7 +45,7 @@ namespace Airborne
 
         public void LoadScene(string sceneName)
         {
-            if (isLoading)
+            if (IsLoading)
             {
                 Debug.LogWarning("A scene is already loading.");
                 return;
@@ -58,27 +63,19 @@ namespace Airborne
                 return;
             }
 
-            isLoading = true;
+            IsLoading = true;
+            LoadingProgress = 0f;
+            SceneLoadingStarted?.Invoke();
             StartCoroutine(LoadSceneRoutine(sceneName));
         }
 
         private IEnumerator LoadSceneRoutine(string sceneName)
         {
-            if (loadingScreenView == null)
-            {
-                Debug.LogError("SceneLoader requires a LoadingScreenView reference.");
-                isLoading = false;
-                yield break;
-            }
-
-            loadingScreenView.Show();
-
             AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
             if (operation == null)
             {
                 Debug.LogError($"Scene '{sceneName}' could not be loaded. Check that it is enabled in Build Settings.");
-                loadingScreenView.Hide();
-                isLoading = false;
+                CompleteLoading();
                 yield break;
             }
 
@@ -86,11 +83,11 @@ namespace Airborne
 
             while (operation.progress < 0.9f)
             {
-                loadingScreenView.SetProgress(operation.progress / 0.9f);
+                UpdateLoadingProgress(operation.progress / 0.9f);
                 yield return null;
             }
 
-            loadingScreenView.SetProgress(1f);
+            UpdateLoadingProgress(1f);
             operation.allowSceneActivation = true;
 
             while (!operation.isDone)
@@ -98,8 +95,19 @@ namespace Airborne
                 yield return null;
             }
 
-            loadingScreenView.Hide();
-            isLoading = false;
+            CompleteLoading();
+        }
+
+        private void UpdateLoadingProgress(float progress)
+        {
+            LoadingProgress = progress;
+            SceneLoadingProgressChanged?.Invoke(LoadingProgress);
+        }
+
+        private void CompleteLoading()
+        {
+            IsLoading = false;
+            SceneLoadingCompleted?.Invoke();
         }
     }
 }

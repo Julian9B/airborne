@@ -23,6 +23,28 @@ namespace Airborne
             }
 
             instance = this;
+            MessageRequests.MessageRequested += HandleMessageRequested;
+        }
+
+        private void OnDestroy()
+        {
+            MessageRequests.MessageRequested -= HandleMessageRequested;
+
+            if (instance == this)
+            {
+                instance = null;
+            }
+        }
+
+        private void HandleMessageRequested(string message, string secondaryMessage)
+        {
+            if (secondaryMessage == null)
+            {
+                CreateMessage(message);
+                return;
+            }
+
+            CreateMessage(message, secondaryMessage);
         }
 
         public void CreateMessage (string message)

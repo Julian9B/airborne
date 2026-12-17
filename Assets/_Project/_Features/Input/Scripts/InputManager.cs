@@ -95,7 +95,7 @@ namespace Airborne
                 airship.SetTargetThrottle(airship.TargetThrottle - 1);
 
             if ((input.actions["Yaw"].WasPerformedThisFrame() || input.actions["Pitch"].WasPerformedThisFrame() || input.actions["Roll"].WasPerformedThisFrame()) && CrewManager.instance.GetAssigned("steerage") == 0)
-                MessagesManager.instance.CreateMessage("No crew assigned to the steerage.");
+                MessageRequests.RequestMessage("No crew assigned to the steerage.");
 
             float yaw = input.actions["Yaw"].ReadValue<float>();
             if (yaw != 0)
@@ -110,7 +110,7 @@ namespace Airborne
                 airship.Roll((int)roll);
 
             if ((input.actions["Descend"].WasPerformedThisFrame() || input.actions["Ascend"].WasPerformedThisFrame()) && CrewManager.instance.GetAssigned("buoyancy") == 0)
-                MessagesManager.instance.CreateMessage("No crew assigned to the buoyancy control.");
+                MessageRequests.RequestMessage("No crew assigned to the buoyancy control.");
 
             if (input.actions["Descend"].IsPressed())
                 airship.ReleaseGas();
@@ -128,7 +128,7 @@ namespace Airborne
                 airship.ToggleMooringCable();
 
             if (input.actions["PullMooringCable"].WasPerformedThisFrame() && CrewManager.instance.GetAssigned("mooring") == 0)
-                MessagesManager.instance.CreateMessage("No crew assigned to the mooring.");
+                MessageRequests.RequestMessage("No crew assigned to the mooring.");
 
             if (input.actions["PullMooringCable"].IsPressed() || airship.Docked)
                 airship.PullMooringCable();

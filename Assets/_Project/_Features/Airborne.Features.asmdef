@@ -1,11 +1,10 @@
 {
-  "name": "Airborne.Runtime",
-  "rootNamespace": "Airborne",
+  "name": "Airborne.Features",
+  "rootNamespace": "Airborne.Features",
   "references": [
+    "Airborne.Core",
     "Cinemachine",
-    "Unity.InputSystem",
-    "Unity.TextMeshPro",
-    "UnityEngine.UI"
+    "Unity.InputSystem"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

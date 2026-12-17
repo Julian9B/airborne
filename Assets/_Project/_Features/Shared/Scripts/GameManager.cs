@@ -1,22 +1,25 @@
 namespace Airborne
 {
-    using UnityEngine;
+    using System;
     using System.Linq;
+    using UnityEngine;
 
     public class GameManager : MonoBehaviour
     {
         public static GameManager instance;
+
+        public static event Action GameUiToggleRequested;
+        public static event Action GameUiShowRequested;
+        public static event Action<bool> PauseStateChanged;
+        public static event Action CrashOccurred;
 
         [HideInInspector] public Airship airship;
         [HideInInspector] public Location startingLocation;
 
         [HideInInspector] public bool InFlight { get; private set; } = false;
         [HideInInspector] public bool FreeCam { get; private set; } = false;
+        public bool IsPaused { get; private set; }
 
-        [SerializeField] private UIManager ui;
-        [SerializeField] private GameObject gameUi;
-        [SerializeField] private GameObject crashScreen;
-        [SerializeField] private GameObject pauseUi;
         [SerializeField] private PlayerAirshipManager PlayerAirship;
         [SerializeField] private CameraController cameraTarget;
         [SerializeField] private Airships airshipDatabase;
@@ -53,13 +56,14 @@ namespace Airborne
 
         public void TogglePause()
         {
-            pauseUi.SetActive(!pauseUi.activeSelf);
-            Time.timeScale = pauseUi.activeSelf ? 0 : 1;
+            IsPaused = !IsPaused;
+            Time.timeScale = IsPaused ? 0 : 1;
+            PauseStateChanged?.Invoke(IsPaused);
         }
 
         public void ToggleUi()
         {
-            ui.gameObject.SetActive(!ui.gameObject.activeSelf);
+            GameUiToggleRequested?.Invoke();
         }
 
         public void ToggleFreeCam()
@@ -80,10 +84,9 @@ namespace Airborne
 
         public void StopFlight()
         {
-            if (!ui.gameObject.activeSelf)
-                ToggleUi();
+            GameUiShowRequested?.Invoke();
 
-            if (Time.timeScale == 0)
+            if (IsPaused)
                 TogglePause();
 
             if (FreeCam)
@@ -136,8 +139,7 @@ namespace Airborne
         private void Crash()
         {
             StopFlight();
-            ui.ToggleVisibility(gameUi);
-            ui.ToggleVisibility(crashScreen);
+            CrashOccurred?.Invoke();
         }
     }
 }

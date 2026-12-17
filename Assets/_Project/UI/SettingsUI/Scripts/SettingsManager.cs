@@ -1,10 +1,7 @@
 namespace Airborne
 {
-    using System.Collections;
-    using System.Collections.Generic;
     using UnityEngine;
     using UnityEngine.UI;
-    using Cinemachine;
     using TMPro;
 
     public class SettingsManager : MonoBehaviour
