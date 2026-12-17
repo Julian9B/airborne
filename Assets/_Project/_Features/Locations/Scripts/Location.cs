@@ -1,5 +1,6 @@
-namespace Airborne
+namespace Airborne.Features.Locations
 {
+    using Airborne.Features.Origins;
     using UnityEngine;
 
     [CreateAssetMenu(fileName = "NewLocation", menuName = "Location")]

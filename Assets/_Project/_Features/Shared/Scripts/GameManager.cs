@@ -1,5 +1,10 @@
-namespace Airborne
+namespace Airborne.Features.Shared
 {
+    using Airborne.Features.Camera;
+    using Airborne.Features.Crew;
+    using Airborne.Features.Locations;
+    using Airborne.Features.PlayerAirships;
+    using Airborne.Features.Vehicles;
     using System;
     using System.Linq;
     using UnityEngine;

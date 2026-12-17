@@ -1,5 +1,7 @@
-namespace Airborne
+namespace Airborne.Features.Crew
 {
+    using Airborne.Features.PlayerAirships;
+    using Airborne.Features.Shared;
     using System.Collections.Generic;
     using UnityEngine;
 

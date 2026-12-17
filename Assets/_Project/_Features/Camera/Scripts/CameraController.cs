@@ -1,5 +1,9 @@
-namespace Airborne
+namespace Airborne.Features.Camera
 {
+    using Airborne.Core.Camera;
+    using Airborne.Features.PlayerAirships;
+    using Airborne.Features.Shared;
+    using Airborne.Core.Messaging;
     using UnityEngine;
     using UnityEngine.InputSystem;
     using Cinemachine;

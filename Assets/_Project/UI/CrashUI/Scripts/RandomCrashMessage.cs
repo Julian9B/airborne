@@ -1,4 +1,4 @@
-namespace Airborne
+namespace Airborne.UI.Crash
 {
     using UnityEngine;
     using UnityEngine.UI;

@@ -1,5 +1,8 @@
-namespace Airborne
+namespace Airborne.UI.Game
 {
+    using Airborne.Features.PlayerAirships;
+    using Airborne.Features.Shared;
+    using Airborne.Features.Units;
     using System;
     using System.Collections;
     using System.Collections.Generic;

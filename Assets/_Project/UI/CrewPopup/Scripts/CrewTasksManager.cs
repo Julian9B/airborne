@@ -1,5 +1,6 @@
-namespace Airborne
+namespace Airborne.UI.Crew
 {
+    using Airborne.Features.Crew;
     using UnityEngine;
     using TMPro;
 

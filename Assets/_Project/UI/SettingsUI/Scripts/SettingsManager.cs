@@ -1,5 +1,8 @@
-namespace Airborne
+namespace Airborne.UI.Settings
 {
+    using Airborne.Features.Audio;
+    using Airborne.Features.Camera;
+    using Airborne.Features.Units;
     using UnityEngine;
     using UnityEngine.UI;
     using TMPro;

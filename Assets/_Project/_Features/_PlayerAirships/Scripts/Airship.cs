@@ -1,5 +1,6 @@
-namespace Airborne
+namespace Airborne.Features.PlayerAirships
 {
+    using Airborne.Features.Origins;
     using UnityEngine;
 
     [CreateAssetMenu(fileName = "NewAirship", menuName = "Airship")]

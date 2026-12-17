@@ -1,4 +1,4 @@
-namespace Airborne
+namespace Airborne.Features.Units
 {
     using System.Collections.Generic;
     using UnityEngine;

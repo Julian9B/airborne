@@ -1,4 +1,4 @@
-namespace Airborne
+namespace Airborne.Core.Messaging
 {
     using System;
 

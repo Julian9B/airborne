@@ -1,5 +1,7 @@
-namespace Airborne
+namespace Airborne.UI.MainMenu
 {
+    using Airborne.Features.Camera;
+    using Airborne.Features.Shared;
     using System.Collections;
     using System.Collections.Generic;
     using UnityEngine;

@@ -1,4 +1,4 @@
-namespace Airborne
+namespace Airborne.Core.Camera
 {
     public static class CameraInputState
     {

@@ -1,5 +1,6 @@
-namespace Airborne
+namespace Airborne.UI.Loading
 {
+    using Airborne.Core.SceneManagement;
     using UnityEngine;
     using UnityEngine.UI;
 

@@ -1,4 +1,4 @@
-namespace Airborne
+namespace Airborne.UI.Tooltips
 {
     using UnityEngine;
 

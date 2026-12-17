@@ -259,7 +259,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2261358770349040105}
-        m_TargetAssemblyTypeName: MessageButtonManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Messages.MessageButtonManager, Airborne.UI
         m_MethodName: DestroyMessage
         m_Mode: 1
         m_Arguments:

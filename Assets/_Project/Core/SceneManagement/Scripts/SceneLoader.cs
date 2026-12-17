@@ -1,4 +1,4 @@
-namespace Airborne
+namespace Airborne.Core.SceneManagement
 {
     using System;
     using System.Collections;

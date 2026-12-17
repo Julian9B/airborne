@@ -1,5 +1,9 @@
-namespace Airborne
+namespace Airborne.UI.AirshipTree
 {
+    using Airborne.Features.Origins;
+    using Airborne.Features.PlayerAirships;
+    using Airborne.Features.Shared;
+    using Airborne.UI.Shared;
     using System.Collections;
     using System.Collections.Generic;
     using System.Linq;

@@ -1,5 +1,6 @@
-namespace Airborne
+namespace Airborne.UI.Messages
 {
+    using Airborne.Core.Messaging;
     using System.Collections;
     using System.Collections.Generic;
     using UnityEngine;

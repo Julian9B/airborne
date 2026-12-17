@@ -133,7 +133,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d957c3f7ac0d4f4fa6ebe2d6936ec85, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TooltipTrigger
+  m_EditorClassIdentifier: Airborne.UI::Airborne.UI.Tooltips.TooltipTrigger
   header: 
   content: Assign crew
 --- !u!1 &1548370897531568652
@@ -406,7 +406,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d957c3f7ac0d4f4fa6ebe2d6936ec85, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TooltipTrigger
+  m_EditorClassIdentifier: Airborne.UI::Airborne.UI.Tooltips.TooltipTrigger
   header: 
   content: Dismiss crew
 --- !u!1 &1548370898061311031

@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a3cd9c52c3cfb8042922e12cb5e7bf49, type: 3}
   m_Name: Background4
-  m_EditorClassIdentifier: Assembly-CSharp::Background
+  m_EditorClassIdentifier: Airborne.UI::Airborne.UI.Loading.Background
   image: {fileID: -8726060811009358254, guid: 5664c7a5be2c3c947a7c994d96f2accf, type: 3}

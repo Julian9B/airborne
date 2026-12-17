@@ -1,4 +1,4 @@
-namespace Airborne
+namespace Airborne.UI.MainMenu
 {
     using System.Collections;
     using System.Collections.Generic;

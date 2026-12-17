@@ -1,4 +1,4 @@
-namespace Airborne
+namespace Airborne.Features.Environment.Ocean
 {
     using System.Collections;
     using System.Collections.Generic;

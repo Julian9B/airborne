@@ -1,5 +1,8 @@
-namespace Airborne
+namespace Airborne.UI.Locations
 {
+    using Airborne.Features.Camera;
+    using Airborne.Features.Locations;
+    using Airborne.Features.Shared;
     using UnityEngine;
     using UnityEngine.UI;
     using TMPro;

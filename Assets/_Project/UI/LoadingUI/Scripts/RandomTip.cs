@@ -1,4 +1,4 @@
-namespace Airborne
+namespace Airborne.UI.Loading
 {
     using UnityEngine;
     using UnityEngine.UI;

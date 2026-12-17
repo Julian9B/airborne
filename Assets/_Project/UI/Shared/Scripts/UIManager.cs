@@ -1,5 +1,7 @@
-namespace Airborne
+namespace Airborne.UI.Shared
 {
+    using Airborne.Core.Camera;
+    using Airborne.Features.Shared;
     using UnityEngine;
 
     public class UIManager : MonoBehaviour

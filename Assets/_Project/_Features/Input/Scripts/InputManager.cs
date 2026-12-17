@@ -1,5 +1,11 @@
-namespace Airborne
+namespace Airborne.Features.Input
 {
+    using Airborne.Core.Messaging;
+    using Airborne.Features.Camera;
+    using Airborne.Features.Crew;
+    using Airborne.Features.PlayerAirships;
+    using Airborne.Features.Shared;
+    using Airborne.Features.Vehicles;
     using UnityEngine;
     using UnityEngine.InputSystem;
 

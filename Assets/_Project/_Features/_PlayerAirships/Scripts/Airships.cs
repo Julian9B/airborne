@@ -1,4 +1,4 @@
-namespace Airborne
+namespace Airborne.Features.PlayerAirships
 {
     using UnityEngine;
 
