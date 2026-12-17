@@ -1,12 +1,16 @@
-using UnityEngine;
-
-[CreateAssetMenu(fileName = "NewLocation", menuName = "Location")]
-public class Location : ScriptableObject
+namespace Airborne.Features.Locations
 {
-    public string locationName;
-    public string shortName;
-    public Origin origin;
+    using Airborne.Features.Origins;
+    using UnityEngine;
 
-    public Vector3 startingPoint;
-    public Vector3 startingRotation;
+    [CreateAssetMenu(fileName = "NewLocation", menuName = "Location")]
+    public class Location : ScriptableObject
+    {
+        public string locationName;
+        public string shortName;
+        public Origin origin;
+
+        public Vector3 startingPoint;
+        public Vector3 startingRotation;
+    }
 }

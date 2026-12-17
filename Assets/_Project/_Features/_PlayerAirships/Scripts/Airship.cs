@@ -1,45 +1,49 @@
-using UnityEngine;
-
-[CreateAssetMenu(fileName = "NewAirship", menuName = "Airship")]
-public class Airship : ScriptableObject
+namespace Airborne.Features.PlayerAirships
 {
-    public string shipName;
-    public int year;
-    public GameObject prefab;
-    public Airship previousShip;
-    public Origin origin;
-    public Vector2 buttonPosition;
+    using Airborne.Features.Origins;
+    using UnityEngine;
 
-    [Tooltip("[m]")]
-    public float length;
+    [CreateAssetMenu(fileName = "NewAirship", menuName = "Airship")]
+    public class Airship : ScriptableObject
+    {
+        public string shipName;
+        public int year;
+        public GameObject prefab;
+        public Airship previousShip;
+        public Origin origin;
+        public Vector2 buttonPosition;
 
-    [Tooltip("[m]")]
-    public float diameter;
+        [Tooltip("[m]")]
+        public float length;
 
-    public string structure;
+        [Tooltip("[m]")]
+        public float diameter;
 
-    public string gas;
+        public string structure;
 
-    [Tooltip("[m3]")]
-    public int volume;
+        public string gas;
 
-    public int crewCapacity;
-    public int crewAssignment;
+        [Tooltip("[m3]")]
+        public int volume;
 
-    public int passengerCapacity;
+        public int crewCapacity;
+        public int crewAssignment;
 
-    [Tooltip("[kg]")]
-    public int cargoCapacity;
+        public int passengerCapacity;
 
-    [Tooltip("[m/s]")]
-    public float maxSpeed;
+        [Tooltip("[kg]")]
+        public int cargoCapacity;
 
-    [Tooltip("[m]")]
-    public int ceiling;
+        [Tooltip("[m/s]")]
+        public float maxSpeed;
 
-    [Tooltip("[m]")]
-    public int range;
+        [Tooltip("[m]")]
+        public int ceiling;
 
-    [Multiline()]
-    public string history;
+        [Tooltip("[m]")]
+        public int range;
+
+        [Multiline()]
+        public string history;
+    }
 }

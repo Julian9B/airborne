@@ -745,7 +745,6 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   initialScene: MainGame
-  loadingScreenView: {fileID: 169067398}
 --- !u!1 &2129671445
 GameObject:
   m_ObjectHideFlags: 0

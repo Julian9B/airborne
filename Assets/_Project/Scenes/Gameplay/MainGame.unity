@@ -484,7 +484,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: TogglePopup
         m_Mode: 2
         m_Arguments:
@@ -754,7 +754,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: TogglePopup
         m_Mode: 2
         m_Arguments:
@@ -1091,7 +1091,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: TogglePopup
         m_Mode: 2
         m_Arguments:
@@ -1347,7 +1347,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2084895254}
-        m_TargetAssemblyTypeName: PlayerAirshipManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.PlayerAirships.PlayerAirshipManager, Airborne.Features
         m_MethodName: SetTargetThrottle
         m_Mode: 3
         m_Arguments:
@@ -1981,6 +1981,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6512625b04c5f934fa5f57dec5514dd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gameUi: {fileID: 531210892}
+  crashScreen: {fileID: 1240580815}
+  pauseUi: {fileID: 226932882}
   activePopup: {fileID: 0}
 --- !u!1001 &159806852
 PrefabInstance:
@@ -2929,10 +2932,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   airship: {fileID: 0}
   startingLocation: {fileID: 0}
-  ui: {fileID: 153152965}
-  gameUi: {fileID: 531210892}
-  crashScreen: {fileID: 1240580815}
-  pauseUi: {fileID: 226932882}
   PlayerAirship: {fileID: 2084895254}
   cameraTarget: {fileID: 1590727190}
   airshipDatabase: {fileID: 11400000, guid: 7a0c220f77ec431459c6464969a435f9, type: 2}
@@ -5802,7 +5801,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: TogglePopup
         m_Mode: 2
         m_Arguments:
@@ -6692,7 +6691,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2084895254}
-        m_TargetAssemblyTypeName: PlayerAirshipManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.PlayerAirships.PlayerAirshipManager, Airborne.Features
         m_MethodName: SetTargetThrottle
         m_Mode: 3
         m_Arguments:
@@ -6874,7 +6873,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2084895254}
-        m_TargetAssemblyTypeName: PlayerAirshipManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.PlayerAirships.PlayerAirshipManager, Airborne.Features
         m_MethodName: SetTargetThrottle
         m_Mode: 3
         m_Arguments:
@@ -7132,7 +7131,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -7144,7 +7143,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -7702,7 +7701,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: TogglePopup
         m_Mode: 2
         m_Arguments:
@@ -9229,7 +9228,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1348659817}
-        m_TargetAssemblyTypeName: LocationsManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Locations.LocationsManager, Airborne.UI
         m_MethodName: NextLocation
         m_Mode: 1
         m_Arguments:
@@ -12026,7 +12025,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnPause
         m_Mode: 0
         m_Arguments:
@@ -12042,7 +12041,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnToggleUI
         m_Mode: 0
         m_Arguments:
@@ -12058,7 +12057,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnThrottleUp
         m_Mode: 0
         m_Arguments:
@@ -12074,7 +12073,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnThrottleDown
         m_Mode: 0
         m_Arguments:
@@ -12090,7 +12089,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnYaw
         m_Mode: 0
         m_Arguments:
@@ -12106,7 +12105,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnPitch
         m_Mode: 0
         m_Arguments:
@@ -12122,7 +12121,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnRoll
         m_Mode: 0
         m_Arguments:
@@ -12138,7 +12137,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnDescend
         m_Mode: 0
         m_Arguments:
@@ -12154,7 +12153,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnAscend
         m_Mode: 0
         m_Arguments:
@@ -12170,7 +12169,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnToggleNavLights
         m_Mode: 0
         m_Arguments:
@@ -12186,7 +12185,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnToggleMainLight
         m_Mode: 0
         m_Arguments:
@@ -12202,7 +12201,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnToggleMooringCable
         m_Mode: 0
         m_Arguments:
@@ -12218,7 +12217,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnPullMooringCable
         m_Mode: 0
         m_Arguments:
@@ -12234,7 +12233,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnRepair
         m_Mode: 0
         m_Arguments:
@@ -12250,7 +12249,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1590727190}
-        m_TargetAssemblyTypeName: CameraController, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Camera.CameraController, Airborne.Features
         m_MethodName: OnLook
         m_Mode: 0
         m_Arguments:
@@ -12266,7 +12265,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1590727190}
-        m_TargetAssemblyTypeName: CameraController, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Camera.CameraController, Airborne.Features
         m_MethodName: OnZoom
         m_Mode: 0
         m_Arguments:
@@ -12282,7 +12281,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1590727190}
-        m_TargetAssemblyTypeName: CameraController, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Camera.CameraController, Airborne.Features
         m_MethodName: OnHold
         m_Mode: 0
         m_Arguments:
@@ -12298,7 +12297,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnToggleFreeCam
         m_Mode: 0
         m_Arguments:
@@ -12314,7 +12313,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnFreeCamMove
         m_Mode: 0
         m_Arguments:
@@ -12330,7 +12329,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnFreeCamMoveUpDown
         m_Mode: 0
         m_Arguments:
@@ -12346,7 +12345,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: OnFreeCamModifier
         m_Mode: 0
         m_Arguments:
@@ -12390,7 +12389,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cdc6950f572448145b7ca8b6ea65924e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InputManager
+  m_EditorClassIdentifier: Airborne.Features::Airborne.Features.Input.InputManager
   game: {fileID: 250743293}
   cameraController: {fileID: 1590727190}
   airship: {fileID: 2084895254}
@@ -13031,7 +13030,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: Quit
         m_Mode: 1
         m_Arguments:
@@ -13339,7 +13338,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2084895254}
-        m_TargetAssemblyTypeName: PlayerAirshipManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.PlayerAirships.PlayerAirshipManager, Airborne.Features
         m_MethodName: SetTargetThrottle
         m_Mode: 3
         m_Arguments:
@@ -13719,7 +13718,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: TogglePopup
         m_Mode: 2
         m_Arguments:
@@ -13779,7 +13778,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d957c3f7ac0d4f4fa6ebe2d6936ec85, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TooltipTrigger
+  m_EditorClassIdentifier: Airborne.UI::Airborne.UI.Tooltips.TooltipTrigger
   header: Controls
   content: Look up the controls.
 --- !u!1 &1165702853
@@ -14877,7 +14876,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -14889,7 +14888,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -15553,7 +15552,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: TogglePopup
         m_Mode: 2
         m_Arguments:
@@ -15613,7 +15612,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d957c3f7ac0d4f4fa6ebe2d6936ec85, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TooltipTrigger
+  m_EditorClassIdentifier: Airborne.UI::Airborne.UI.Tooltips.TooltipTrigger
   header: Menu
   content: Exit to main menu.
 --- !u!1 &1303406162
@@ -17263,7 +17262,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -17275,7 +17274,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -18132,7 +18131,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: TogglePopup
         m_Mode: 2
         m_Arguments:
@@ -18192,7 +18191,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d957c3f7ac0d4f4fa6ebe2d6936ec85, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TooltipTrigger
+  m_EditorClassIdentifier: Airborne.UI::Airborne.UI.Tooltips.TooltipTrigger
   header: Settings
   content: 
 --- !u!1 &1475367701
@@ -18872,7 +18871,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2084895254}
-        m_TargetAssemblyTypeName: PlayerAirshipManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.PlayerAirships.PlayerAirshipManager, Airborne.Features
         m_MethodName: SetTargetThrottle
         m_Mode: 3
         m_Arguments:
@@ -20002,7 +20001,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   input: {fileID: 1035648166}
   playerAirship: {fileID: 2084895251}
-  ui: {fileID: 153152965}
   airshipCamera: {fileID: 1637098499}
   freeCamera: {fileID: 1335525298}
   rotationSpeed: 0.25
@@ -20629,7 +20627,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2953149334e46524b9b1447f60af5198, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tooltip
+  m_EditorClassIdentifier: Airborne.UI::Airborne.UI.Tooltips.Tooltip
   header: {fileID: 736118486}
   content: {fileID: 1834023593}
   layoutElement: {fileID: 1627796469}
@@ -21597,7 +21595,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 977e01159cedfd647a52c1e03682ba5e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TooltipSystem
+  m_EditorClassIdentifier: Airborne.UI::Airborne.UI.Tooltips.TooltipSystem
   tooltip: {fileID: 1627796470}
 --- !u!1 &1726894350
 GameObject:
@@ -22536,7 +22534,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: TogglePopup
         m_Mode: 2
         m_Arguments:
@@ -22596,7 +22594,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d957c3f7ac0d4f4fa6ebe2d6936ec85, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TooltipTrigger
+  m_EditorClassIdentifier: Airborne.UI::Airborne.UI.Tooltips.TooltipTrigger
   header: Crew Menu
   content: Assign crew members to different tasks.
 --- !u!1 &1819914100
@@ -22907,7 +22905,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2084895254}
-        m_TargetAssemblyTypeName: PlayerAirshipManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.PlayerAirships.PlayerAirshipManager, Airborne.Features
         m_MethodName: SetTargetThrottle
         m_Mode: 3
         m_Arguments:
@@ -23614,7 +23612,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -23626,7 +23624,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -23638,7 +23636,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameplayManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: LoadAirshipPosition
         m_Mode: 1
         m_Arguments:
@@ -23650,7 +23648,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameplayManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: StartFlight
         m_Mode: 1
         m_Arguments:
@@ -23658,7 +23656,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1935797673
@@ -23887,7 +23885,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 33ea83396a5da614baf517d67b8749df, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TextDisplay
+  m_EditorClassIdentifier: Airborne.UI::Airborne.UI.Shared.TextDisplay
   sourceFile: {fileID: 4900000, guid: 981b209f10eac5143baaa5173cdb7bba, type: 3}
 --- !u!114 &1945336732
 MonoBehaviour:
@@ -23900,7 +23898,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b661d5c77aef744981f57f4c9252b76, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LinkHandler
+  m_EditorClassIdentifier: Airborne.UI::Airborne.UI.Shared.LinkHandler
 --- !u!1001 &1954084802
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24419,7 +24417,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2084895254}
-        m_TargetAssemblyTypeName: PlayerAirshipManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.PlayerAirships.PlayerAirshipManager, Airborne.Features
         m_MethodName: SetTargetThrottle
         m_Mode: 3
         m_Arguments:
@@ -25486,7 +25484,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -25498,7 +25496,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -25821,7 +25819,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -25833,7 +25831,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -25845,7 +25843,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 250743293}
-        m_TargetAssemblyTypeName: GameplayManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.Features.Shared.GameManager, Airborne.Features
         m_MethodName: StopFlight
         m_Mode: 1
         m_Arguments:
@@ -25853,7 +25851,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &3043865210131274961
@@ -26115,7 +26113,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: TogglePopup
         m_Mode: 2
         m_Arguments:
@@ -26377,7 +26375,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1348659817}
-        m_TargetAssemblyTypeName: LocationsManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Locations.LocationsManager, Airborne.UI
         m_MethodName: PreviousLocation
         m_Mode: 1
         m_Arguments:
@@ -26518,7 +26516,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:
@@ -26530,7 +26528,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 153152965}
-        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: Airborne.UI.Shared.UIManager, Airborne.UI
         m_MethodName: ToggleVisibility
         m_Mode: 2
         m_Arguments:

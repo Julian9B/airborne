@@ -1,8 +1,11 @@
-public enum UnitEnum
+namespace Airborne.Features.Units
 {
-    Length,
-    Distance,
-    Speed,
-    Volume,
-    Mass,
+    public enum UnitEnum
+    {
+        Length,
+        Distance,
+        Speed,
+        Volume,
+        Mass,
+    }
 }

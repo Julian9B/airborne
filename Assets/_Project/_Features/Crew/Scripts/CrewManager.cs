@@ -1,74 +1,79 @@
-using System.Collections.Generic;
-using UnityEngine;
-
-public class CrewManager : MonoBehaviour
+namespace Airborne.Features.Crew
 {
-    public static CrewManager instance;
+    using Airborne.Features.PlayerAirships;
+    using Airborne.Features.Shared;
+    using System.Collections.Generic;
+    using UnityEngine;
 
-    [Header("Tasks")]
-    public List<CrewTask> tasks = new();
-
-    public int TotalCrew { get; private set; }
-    public int UnassignedCrew { get; private set; }
-
-    public Dictionary<string, CrewTask> taskLookup;
-
-    private void Awake()
+    public class CrewManager : MonoBehaviour
     {
-        if (instance != null && instance != this)
+        public static CrewManager instance;
+
+        [Header("Tasks")]
+        public List<CrewTask> tasks = new();
+
+        public int TotalCrew { get; private set; }
+        public int UnassignedCrew { get; private set; }
+
+        public Dictionary<string, CrewTask> taskLookup;
+
+        private void Awake()
         {
-            Destroy(gameObject);
-            return;
+            if (instance != null && instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            instance = this;
         }
 
-        instance = this;
-    }
-
-    public void Init(int crewCapacity)
-    {
-        TotalCrew = crewCapacity;
-        UnassignedCrew = TotalCrew;
-
-        taskLookup = new Dictionary<string, CrewTask>();
-        foreach (var task in tasks)
+        public void Init(int crewCapacity)
         {
-            task.assigned = 0;
-            taskLookup.Add(task.taskId, task);
-        }
-    }
+            TotalCrew = crewCapacity;
+            UnassignedCrew = TotalCrew;
 
-    public bool AssignCrew(string taskId)
-    {
-        int crewAssignment = GameManager.instance.airship.crewAssignment;
-
-        if (UnassignedCrew < crewAssignment)
-        {
-            return false;
+            taskLookup = new Dictionary<string, CrewTask>();
+            foreach (var task in tasks)
+            {
+                task.assigned = 0;
+                taskLookup.Add(task.taskId, task);
+            }
         }
 
-        var task = taskLookup[taskId];
-        task.assigned += crewAssignment;
-        UnassignedCrew -= crewAssignment;
-        return true;
-    }
-
-    public bool RemoveCrew(string taskId)
-    {
-        int crewAssignment = GameManager.instance.airship.crewAssignment;
-
-        var task = taskLookup[taskId];
-        if (task.assigned < crewAssignment)
+        public bool AssignCrew(string taskId)
         {
-            return false;
+            int crewAssignment = GameManager.instance.airship.crewAssignment;
+
+            if (UnassignedCrew < crewAssignment)
+            {
+                return false;
+            }
+
+            var task = taskLookup[taskId];
+            task.assigned += crewAssignment;
+            UnassignedCrew -= crewAssignment;
+            return true;
         }
 
-        task.assigned -= crewAssignment;
-        UnassignedCrew += crewAssignment;
-        return true;
-    }
+        public bool RemoveCrew(string taskId)
+        {
+            int crewAssignment = GameManager.instance.airship.crewAssignment;
 
-    public float GetAssigned(string taskId)
-    {
-        return Mathf.InverseLerp(0, TotalCrew, taskLookup[taskId].assigned);
+            var task = taskLookup[taskId];
+            if (task.assigned < crewAssignment)
+            {
+                return false;
+            }
+
+            task.assigned -= crewAssignment;
+            UnassignedCrew += crewAssignment;
+            return true;
+        }
+
+        public float GetAssigned(string taskId)
+        {
+            return Mathf.InverseLerp(0, TotalCrew, taskLookup[taskId].assigned);
+        }
     }
 }

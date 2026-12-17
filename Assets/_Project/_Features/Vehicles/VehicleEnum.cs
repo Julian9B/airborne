@@ -1,5 +1,8 @@
-public enum Vehicle
+namespace Airborne.Features.Vehicles
 {
-    Airship,
-    Aircraft,
+    public enum Vehicle
+    {
+        Airship,
+        Aircraft,
+    }
 }

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d5036707a47ad7b4e9163471dff2c369, type: 3}
   m_Name: Pulham
-  m_EditorClassIdentifier: Assembly-CSharp::Location
+  m_EditorClassIdentifier: Airborne.Features::Airborne.Features.Locations.Location
   locationName: RNAS Pulham
   shortName: Pulham
   origin: {fileID: 11400000, guid: 866f86aa6613bf041ac277e137ba79ff, type: 2}

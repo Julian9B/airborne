@@ -1,12 +1,15 @@
-using UnityEngine;
-using System;
-
-public class CollisionNotifier : MonoBehaviour
+namespace Airborne.Features.PlayerAirships
 {
-    public event Action<Collider> OnHit;
+    using UnityEngine;
+    using System;
 
-    private void OnTriggerEnter(Collider other)
+    public class CollisionNotifier : MonoBehaviour
     {
-        OnHit?.Invoke(other);
+        public event Action<Collider> OnHit;
+
+        private void OnTriggerEnter(Collider other)
+        {
+            OnHit?.Invoke(other);
+        }
     }
 }

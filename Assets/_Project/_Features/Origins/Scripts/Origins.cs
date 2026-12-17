@@ -1,7 +1,10 @@
-using UnityEngine;
-
-[CreateAssetMenu(fileName = "Origins", menuName = "Origin Database")]
-public class Origins : ScriptableObject
+namespace Airborne.Features.Origins
 {
-    public Origin[] origins;
+    using UnityEngine;
+
+    [CreateAssetMenu(fileName = "Origins", menuName = "Origin Database")]
+    public class Origins : ScriptableObject
+    {
+        public Origin[] origins;
+    }
 }

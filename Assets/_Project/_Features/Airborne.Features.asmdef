@@ -1,0 +1,18 @@
+{
+  "name": "Airborne.Features",
+  "rootNamespace": "Airborne.Features",
+  "references": [
+    "Airborne.Core",
+    "Cinemachine",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

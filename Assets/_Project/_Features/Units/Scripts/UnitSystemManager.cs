@@ -1,61 +1,64 @@
-using System;
-using UnityEngine;
-
-public class UnitSystemManager : MonoBehaviour
+namespace Airborne.Features.Units
 {
-    public static UnitSystemManager Instance { get; private set; }
+    using System;
+    using UnityEngine;
 
-    [SerializeField] private UnitSystems database;
-
-    public UnitSystem CurrentSystem { get; private set; }
-
-    public event Action<UnitSystem> OnSystemChanged;
-
-    private void Awake()
+    public class UnitSystemManager : MonoBehaviour
     {
-        if (Instance != null)
+        public static UnitSystemManager Instance { get; private set; }
+
+        [SerializeField] private UnitSystems database;
+
+        public UnitSystem CurrentSystem { get; private set; }
+
+        public event Action<UnitSystem> OnSystemChanged;
+
+        private void Awake()
         {
-            Destroy(gameObject);
-            return;
+            if (Instance != null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
         }
 
-        Instance = this;
-    }
-
-    public void SetSystem(int index)
-    {
-        if (index < 0 || index >= database.systems.Count)
+        public void SetSystem(int index)
         {
-            Debug.LogError($"Invalid unit system index: {index}");
-            return;
+            if (index < 0 || index >= database.systems.Count)
+            {
+                Debug.LogError($"Invalid unit system index: {index}");
+                return;
+            }
+
+            ApplySystem(database.systems[index]);
         }
 
-        ApplySystem(database.systems[index]);
-    }
-
-    public void SetSystem(string systemName)
-    {
-        var system = database.systems.Find(s => s.systemName == systemName);
-
-        if (system == null)
+        public void SetSystem(string systemName)
         {
-            Debug.LogError($"Unit system '{systemName}' not found");
-            return;
+            var system = database.systems.Find(s => s.systemName == systemName);
+
+            if (system == null)
+            {
+                Debug.LogError($"Unit system '{systemName}' not found");
+                return;
+            }
+
+            ApplySystem(system);
         }
 
-        ApplySystem(system);
-    }
-
-    private void ApplySystem(UnitSystem system)
-    {
-        if (CurrentSystem == system)
+        private void ApplySystem(UnitSystem system)
         {
-            return;
+            if (CurrentSystem == system)
+            {
+                return;
+            }
+
+            CurrentSystem = system;
+            UnitConverter.CurrentSystem = system;
+
+            OnSystemChanged?.Invoke(system);
         }
-
-        CurrentSystem = system;
-        UnitConverter.CurrentSystem = system;
-
-        OnSystemChanged?.Invoke(system);
     }
 }

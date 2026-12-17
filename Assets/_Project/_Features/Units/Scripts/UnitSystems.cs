@@ -1,13 +1,16 @@
-using System.Collections.Generic;
-using UnityEngine;
-
-[CreateAssetMenu(fileName = "UnitSystems", menuName = "Unit Systems Database")]
-public class UnitSystems : ScriptableObject
+namespace Airborne.Features.Units
 {
-    public List<UnitSystem> systems;
+    using System.Collections.Generic;
+    using UnityEngine;
 
-    public UnitSystem GetSystem(string name)
+    [CreateAssetMenu(fileName = "UnitSystems", menuName = "Unit Systems Database")]
+    public class UnitSystems : ScriptableObject
     {
-        return systems.Find(s => s.systemName == name);
+        public List<UnitSystem> systems;
+
+        public UnitSystem GetSystem(string name)
+        {
+            return systems.Find(s => s.systemName == name);
+        }
     }
 }

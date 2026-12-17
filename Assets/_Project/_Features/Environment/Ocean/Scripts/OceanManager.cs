@@ -1,15 +1,18 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-public class OceanManager : MonoBehaviour
+namespace Airborne.Features.Environment.Ocean
 {
-    [SerializeField] private Transform target;
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
 
-    void Update()
+    public class OceanManager : MonoBehaviour
     {
-        Vector3 pos = target.position;
-        pos.y = transform.position.y; 
-        transform.position = pos;
+        [SerializeField] private Transform target;
+
+        void Update()
+        {
+            Vector3 pos = target.position;
+            pos.y = transform.position.y;
+            transform.position = pos;
+        }
     }
 }
