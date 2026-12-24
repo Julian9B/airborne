@@ -1,7 +1,7 @@
 namespace Airborne.Features.Crew
 {
-    using Airborne.Features.PlayerAirships;
     using Airborne.Features.Shared;
+    using System;
     using System.Collections.Generic;
     using UnityEngine;
 
@@ -30,19 +30,34 @@ namespace Airborne.Features.Crew
 
         public void Init(int crewCapacity)
         {
+            var newTaskLookup = new Dictionary<string, CrewTask>();
+            foreach (var task in tasks)
+            {
+                if (task == null || string.IsNullOrWhiteSpace(task.taskId))
+                {
+                    throw new InvalidOperationException("Crew tasks must have a non-empty task ID.");
+                }
+
+                if (newTaskLookup.ContainsKey(task.taskId))
+                {
+                    throw new InvalidOperationException($"Duplicate crew task ID: '{task.taskId}'.");
+                }
+
+                newTaskLookup.Add(task.taskId, task);
+            }
+
             TotalCrew = crewCapacity;
             UnassignedCrew = TotalCrew;
-
-            taskLookup = new Dictionary<string, CrewTask>();
+            taskLookup = newTaskLookup;
             foreach (var task in tasks)
             {
                 task.assigned = 0;
-                taskLookup.Add(task.taskId, task);
             }
         }
 
         public bool AssignCrew(string taskId)
         {
+            var task = GetTask(taskId);
             int crewAssignment = GameManager.instance.airship.crewAssignment;
 
             if (UnassignedCrew < crewAssignment)
@@ -50,7 +65,6 @@ namespace Airborne.Features.Crew
                 return false;
             }
 
-            var task = taskLookup[taskId];
             task.assigned += crewAssignment;
             UnassignedCrew -= crewAssignment;
             return true;
@@ -58,9 +72,9 @@ namespace Airborne.Features.Crew
 
         public bool RemoveCrew(string taskId)
         {
+            var task = GetTask(taskId);
             int crewAssignment = GameManager.instance.airship.crewAssignment;
 
-            var task = taskLookup[taskId];
             if (task.assigned < crewAssignment)
             {
                 return false;
@@ -73,7 +87,32 @@ namespace Airborne.Features.Crew
 
         public float GetAssigned(string taskId)
         {
-            return Mathf.InverseLerp(0, TotalCrew, taskLookup[taskId].assigned);
+            return Mathf.InverseLerp(0, TotalCrew, GetTask(taskId).assigned);
+        }
+
+        private CrewTask GetTask(string taskId)
+        {
+            if (taskId == null)
+            {
+                throw new ArgumentNullException(nameof(taskId));
+            }
+
+            if (string.IsNullOrWhiteSpace(taskId))
+            {
+                throw new ArgumentException("Crew task ID must not be empty.", nameof(taskId));
+            }
+
+            if (taskLookup == null)
+            {
+                throw new InvalidOperationException("CrewManager must be initialized before accessing tasks.");
+            }
+
+            if (!taskLookup.TryGetValue(taskId, out var task))
+            {
+                throw new ArgumentException($"Unknown crew task ID: '{taskId}'.", nameof(taskId));
+            }
+
+            return task;
         }
     }
 }

@@ -1,5 +1,8 @@
 {
     "name": "EditMode",
+    "references": [
+        "Airborne.Features"
+    ],
     "optionalUnityReferences": [
         "TestAssemblies"
     ],
