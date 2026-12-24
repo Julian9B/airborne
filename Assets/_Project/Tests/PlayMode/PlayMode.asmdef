@@ -1,0 +1,12 @@
+{
+    "name": "PlayMode",
+    "references": [
+        "Airborne.Features",
+        "Airborne.UI",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

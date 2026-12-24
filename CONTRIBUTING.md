@@ -28,8 +28,7 @@ Before opening a pull request:
 
 - Open the project in Unity 6000.3.24f1 and check for import or compilation errors.
 - Test the changed functionality in the Editor or in the game.
-- Run relevant Unity tests, if available for the affected area.
-- In the pull request description, list the checks you performed and explain any tests you could not run.
+- Add and run relevant Unity tests, if possible for the affected area (automated tests are under `Assets/_Project/Tests`. In Unity, open **Window > General > Test Runner**, select **PlayMode**, and run the relevant tests, or **Run All** to run all tests in the project).
 
 ## Pull requests
 

@@ -6,6 +6,7 @@ Follow standard Unity C# naming conventions and best practices:
 - **Local Variables, Private Fields & Method Parameters:** `camelCase` (e.g., `int currentScore`).
 - **Serialized Fields:** Prefer `[SerializeField] private` over `public` fields for Inspector exposure (e.g., `[SerializeField] private int maxHealth;`).
 - **Constants & Static Readonly Fields:** `UPPER_SNAKE_CASE` (e.g., `private const int MAX_HEALTH = 100;`).
+- **Test Methods:** `MethodName_StateUnderTest_ExpectedBehavior` (e.g., `CalculateDamage_HullIsWeak_ReturnsDoubleDamage`). Update test method names when the tested method name changes.
 - **Formatting:**
 	- Use Allman style braces (opening brace on a new line).
 	- Separate different methods, as well as groups of fields and properties, with blank lines.
