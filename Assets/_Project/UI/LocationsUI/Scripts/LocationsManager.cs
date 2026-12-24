@@ -19,6 +19,12 @@ namespace Airborne.UI.Locations
         void OnEnable()
         {
             LoadLocation(0);
+            selectButton.onClick.AddListener(SelectStartingLocation);
+        }
+
+        void OnDisable()
+        {
+            selectButton.onClick.RemoveListener(SelectStartingLocation);
         }
 
         public void PreviousLocation()
@@ -53,12 +59,11 @@ namespace Airborne.UI.Locations
             cameraTarget.SetPosition(location.startingPoint);
 
             nameLabel.text = $"{location.locationName}, {location.origin.originName}";
-            selectButton.onClick.AddListener(() => SelectStartingLocation(location));
         }
 
-        private void SelectStartingLocation(Location location)
+        private void SelectStartingLocation()
         {
-            GameManager.instance.startingLocation = location;
+            GameManager.instance.startingLocation = locationDatabase.locations[currentIndex];
         }
     }
 }
