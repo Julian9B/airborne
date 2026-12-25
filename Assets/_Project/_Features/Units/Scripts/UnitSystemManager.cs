@@ -50,6 +50,8 @@ namespace Airborne.Features.Units
 
         private void ApplySystem(UnitSystem system)
         {
+            UnitConverter.ValidateSystem(system);
+
             if (CurrentSystem == system)
             {
                 return;
