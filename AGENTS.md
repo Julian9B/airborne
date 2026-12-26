@@ -8,11 +8,13 @@ AIRBORNE is a 3D airship simulation game, developed using Unity and C#, aiming t
 The codebase is located in the `Assets/` directory, with the following structure:
 
 - `_Project/Core/` - Core game systems.
-- `_Project/Features/` - Individual gameplay scripts, prefabs and assets, organised by feature.
+- `_Project/_Features/` - Individual gameplay scripts, prefabs and assets, organised by feature.
 - `_Project/UI/` - User interface assets and logic.
 - `_Project/Scenes/` - Unity scenes.
 - `_Project/Deployment/` - Files useful in deployment.
+- `_Project/Tests/` - Edit-mode and play-mode tests.
 - `Plugins/` - Third-party plugins and assets.
+- `Credits/` - Credits for third-party assets and plugins.
 
 ## 3. Tech Stack
 - Unity 6000.3.24f1 (Built-in Render Pipeline)
