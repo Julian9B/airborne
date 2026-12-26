@@ -6,7 +6,6 @@ namespace Airborne.Features.Shared
     using Airborne.Features.PlayerAirships;
     using Airborne.Features.Vehicles;
     using System;
-    using System.Linq;
     using UnityEngine;
 
     public class GameManager : MonoBehaviour
@@ -107,13 +106,39 @@ namespace Airborne.Features.Shared
 
         public void GetAirship()
         {
-            string shipName = PlayerPrefs.GetString(NAME_KEY);
-            Airship airshipToLoad;
+            if (defaultAirship == null)
+            {
+                throw new InvalidOperationException("Default airship is not configured.");
+            }
 
-            if (defaultAirship.name != shipName && shipName != "" && !alwaysDefault)
-                airshipToLoad = airshipDatabase.airships.Where(a => a.shipName == shipName).First();
-            else
-                airshipToLoad = defaultAirship;
+            string shipName = PlayerPrefs.GetString(NAME_KEY);
+            Airship airshipToLoad = defaultAirship;
+
+            if (!alwaysDefault && !string.IsNullOrEmpty(shipName) && shipName != defaultAirship.shipName)
+            {
+                if (airshipDatabase == null || airshipDatabase.airships == null)
+                {
+                    throw new InvalidOperationException("Airship database is not configured.");
+                }
+
+                foreach (Airship candidate in airshipDatabase.airships)
+                {
+                    if (candidate == null)
+                    {
+                        throw new InvalidOperationException("Airship database contains a missing entry.");
+                    }
+                }
+
+                Airship savedAirship = Array.Find(airshipDatabase.airships, candidate => candidate.shipName == shipName);
+                if (savedAirship == null)
+                {
+                    Debug.LogWarning($"Saved airship '{shipName}' was not found. Loading the default airship.");
+                }
+                else
+                {
+                    airshipToLoad = savedAirship;
+                }
+            }
 
             LoadAirship(airshipToLoad);
         }
