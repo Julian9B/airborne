@@ -38,6 +38,7 @@ namespace Airborne.Features.PlayerAirships
         {
             airship = (PlayerAirshipManager)FindFirstObjectByType(typeof(PlayerAirshipManager));
 
+            airship.ResetPerformed += ResetCable;
             cableEnd.OnHit += CableContact;
             mooringProbe.OnHit += ProbeContact;
         }
@@ -53,8 +54,19 @@ namespace Airborne.Features.PlayerAirships
 
         void OnDestroy()
         {
+            if (airship != null)
+            {
+                airship.ResetPerformed -= ResetCable;
+            }
+
             cableEnd.OnHit -= CableContact;
             mooringProbe.OnHit -= ProbeContact;
+        }
+
+        private void ResetCable()
+        {
+            cableLength = 0f;
+            UpdateCablePosition();
         }
 
         void UpdatePropellers()
@@ -128,10 +140,10 @@ namespace Airborne.Features.PlayerAirships
 
         void CableContact(Collider other)
         {
-            if (cableLength >= maxCableLength - cableLengthTolerance && other.gameObject.name == mooringPointName)
+            if (airship.CableOut && !airship.Captured && cableLength >= maxCableLength - cableLengthTolerance && other.gameObject.name == mooringPointName)
             {
-                airship.Capture();
                 airship.mooringPosition = other.transform.position;
+                airship.Capture();
             }
         }
 

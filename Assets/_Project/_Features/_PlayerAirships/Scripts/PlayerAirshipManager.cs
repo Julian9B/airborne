@@ -8,8 +8,11 @@ namespace Airborne.Features.PlayerAirships
     using System.Collections.Generic;
     using UnityEngine;
 
+    [RequireComponent(typeof(Rigidbody))]
     public class PlayerAirshipManager : MonoBehaviour
     {
+        public event Action ResetPerformed;
+
         [Header("Controls")]
         [SerializeField] private float throttlingSpeed = 0.5f;
         [SerializeField] private float repairingSpeed = 0.03f;
@@ -62,7 +65,7 @@ namespace Airborne.Features.PlayerAirships
         private Rigidbody rb;
         private bool repairing = false;
 
-        private void Start()
+        private void Awake()
         {
             rb = GetComponent<Rigidbody>();
         }
@@ -221,15 +224,32 @@ namespace Airborne.Features.PlayerAirships
 
         public void Reset()
         {
+            if (rb == null)
+            {
+                rb = GetComponent<Rigidbody>();
+                if (rb == null)
+                {
+                    throw new InvalidOperationException("Player airship requires a Rigidbody.");
+                }
+            }
+
             Refill();
 
             Health = 1;
+            repairing = false;
             CableOut = false;
             Captured = false;
             Docked = false;
+            mooringPosition = Vector3.zero;
+            cableStartPosition = Vector3.zero;
+            Airspeed = 0;
+            Altitude = transform.position.y;
+            Buoyancy = gasEffect - ballastEffect;
 
-            rb.linearVelocity = new Vector3(0f, 0f, 0f);
-            transform.eulerAngles = new Vector3(0f, 0f, 0f);
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            transform.rotation = Quaternion.identity;
+            ResetPerformed?.Invoke();
         }
 
         public void SetTargetThrottle(int targetThrottle)
@@ -263,13 +283,14 @@ namespace Airborne.Features.PlayerAirships
                 return;
             }
 
-            MessageRequests.RequestMessage("Repairs are underway.");
-            repairing = true;
-
             if (CrewManager.instance.GetAssigned("repairs") == 0)
             {
                 MessageRequests.RequestMessage("No crew assigned to repairs.");
+                return;
             }
+
+            repairing = true;
+            MessageRequests.RequestMessage("Repairs are underway.");
         }
 
         public void ReleaseGas()
@@ -338,12 +359,22 @@ namespace Airborne.Features.PlayerAirships
 
         public void Capture()
         {
+            if (!CableOut || Captured)
+            {
+                return;
+            }
+
             Captured = true;
             MessageRequests.RequestMessage("Mooring cable captured.", "Hold P to pull to the mast or press C to uncapture.");
         }
 
         public void PullMooringCable()
         {
+            if (!Captured)
+            {
+                return;
+            }
+
             Vector3 direction = (mooringPosition - cableStartPosition).normalized;
             Vector3 force = direction * pullingSpeed * CrewManager.instance.GetAssigned("mooring");
 
@@ -352,6 +383,11 @@ namespace Airborne.Features.PlayerAirships
 
         public void Dock()
         {
+            if (!Captured || Docked)
+            {
+                return;
+            }
+
             Docked = true;
             Refill();
 
@@ -360,6 +396,11 @@ namespace Airborne.Features.PlayerAirships
 
         public void Undock()
         {
+            if (!Docked)
+            {
+                return;
+            }
+
             Docked = false;
             Captured = false;
             MessageRequests.RequestMessage("Undocked.");
@@ -367,6 +408,17 @@ namespace Airborne.Features.PlayerAirships
 
         public void Uncapture()
         {
+            if (!Captured)
+            {
+                return;
+            }
+
+            if (Docked)
+            {
+                Undock();
+                return;
+            }
+
             Captured = false;
             MessageRequests.RequestMessage("Uncaptured.");
         }
