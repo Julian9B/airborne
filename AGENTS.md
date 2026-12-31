@@ -28,7 +28,7 @@ The codebase is located in the `Assets/` directory, with the following structure
 
 ## 6. Boundaries
 ✅ Always!!!
-- **Always** update documentation files, such as `README.md`, `AGENTS.md`, and `Assets/Credits/CREDITS.md`, when adding or modifying features, adding or removing third-party plugins. Follow the existing format.
+- **Always** update documentation files, such as `README.md`, `AGENTS.md`, and `Assets/Credits/CREDITS.md`, when adding or modifying features, adding or removing third-party plugins (if the changes make the roadmap, installation instructions, third-party plugins list, or other documentation outdated). Follow the existing format.
 
 ❌ Never!!!
 - **Never** directly modify or commit `Plugins/` directory. All third-party plugins should be added or updated through the Unity Package Manager or by following the plugin's official installation instructions.
